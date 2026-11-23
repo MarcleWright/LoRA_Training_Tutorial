@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#f4f2ed" name="theme-color"/><title>LoRA 训练入门｜60 分钟先导分享</title><style>
+:root{color-scheme:dark;--bg:#0b111c;--panel:#152131;--panel2:#1a2939;--fg:#edf4fb;--muted:#a9bbc9;--line:#2a3a4b;--accent:#75d7df;--violet:#a99bff;--amber:#ffc979;--fs:clamp(15px,1.4vw,21px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#060a12;color:var(--fg);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}button{font:inherit}#deck{height:100vh;width:100vw;display:grid;place-items:center;padding:46px 24px 32px}.slide{display:none;position:relative;overflow:hidden;aspect-ratio:16/9;width:min(calc((100vh - 100px)*16/9),calc(100vw - 48px));max-height:calc(100vh - 100px);background:radial-gradient(ellipse at 100% 0%,rgba(71,122,158,.13),transparent 40%),linear-gradient(140deg,#0d1623,#111c2b 65%,#111b27);border:1px solid #2b3a49;border-radius:13px;box-shadow:0 22px 75px #000a;padding:3.8% 5%;flex-direction:column}.slide.active{display:flex}.slide::before{content:'';position:absolute;inset:0 auto auto 0;width:100%;height:5px;background:linear-gradient(90deg,var(--accent),#829bff,transparent 65%)}.section-pill{font-size:clamp(9px,1vw,14px);letter-spacing:.09em;color:var(--accent);font-weight:750;text-transform:uppercase;margin-bottom:1.3%}.kicker{color:#8fa7b8;font-size:clamp(10px,1.05vw,15px);font-weight:600;letter-spacing:.06em;margin-bottom:1.2%}h1,h2,h3,p{margin:0}.slide h2{font-size:clamp(25px,3.1vw,51px);line-height:1.19;letter-spacing:-.035em;margin-bottom:3%;font-weight:760}.slide.hero h2{font-size:clamp(40px,5.3vw,86px);margin-top:5%;margin-bottom:2%}.slide-body{min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.2%;font-size:var(--fs);line-height:1.55;position:relative}.slide-footer{margin-top:auto;padding-top:1.6%;display:flex;justify-content:space-between;gap:10px;font-size:clamp(9px,.85vw,12px);color:#7890a2;letter-spacing:.06em}.hero-copy{font-size:clamp(16px,1.85vw,29px);max-width:70%;color:#bdd1df;line-height:1.58}.hero-outline{display:flex;gap:10px;position:absolute;bottom:11%;left:0;z-index:2;flex-wrap:wrap}.hero-outline span{padding:8px 12px;background:#ffffff0a;border:1px solid #ffffff24;border-radius:6px;font-size:clamp(10px,1vw,15px)}.hero-decoration{position:absolute;inset:0 -5% -5% 48%;pointer-events:none}.orb{position:absolute;border-radius:50%;border:2px solid #75d7df44;transform:rotate(-30deg)}.orb1{width:60%;aspect-ratio:1;top:0;right:10%;background:radial-gradient(circle at 25% 25%,#8da1ff30,transparent 60%)}.orb2{width:44%;aspect-ratio:1;top:16%;right:18%;border-color:#9f8ff688}.orb3{width:25%;aspect-ratio:1;top:32%;right:27%;border-color:#75d7dfbb;background:#75d7df17}.ornament-label{position:absolute;right:12%;bottom:3%;font-size:clamp(9px,1vw,14px);letter-spacing:.3em;color:#6cbcc6}.agenda{display:grid;gap:2%;height:100%}.agenda-item{display:grid;grid-template-columns:60px 1fr 100px;align-items:center;gap:18px;background:#ffffff08;border:1px solid var(--line);padding:1.9% 3%;border-radius:8px}.agenda-index{color:var(--accent);font-weight:800;font-size:clamp(22px,2.6vw,38px)}.agenda-item h3{font-size:clamp(15px,1.65vw,24px)}.agenda-item p{color:var(--muted);font-size:clamp(11px,1.15vw,17px)}.agenda-item strong{text-align:right;color:#c4e9e8;font-size:clamp(12px,1.3vw,19px)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.4%;align-items:stretch;min-height:0}.panel{background:#ffffff07;border:1px solid var(--line);border-radius:10px;padding:4%;display:flex;flex-direction:column;gap:12px}.panel-accent{border-color:#5ab9bd77;background:linear-gradient(145deg,#28505537,#ffffff06)}.panel-eyebrow{font-size:clamp(10px,1vw,15px);text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:700}.panel h3{font-size:clamp(16px,1.8vw,27px);line-height:1.3}.panel p,.panel li{font-size:clamp(12px,1.2vw,18px);color:#b8c8d6;line-height:1.55}.panel ul{margin:3px 0 0;padding-left:1.3em}.panel li{margin:0 0 8px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chips span{display:inline-flex;align-items:center;border:1px solid #466573;background:#ffffff0c;color:#cde4ed;border-radius:20px;font-size:clamp(10px,1vw,14px);padding:4px 10px}.takeaway,.callout{background:#71d3de12;border-left:4px solid var(--accent);border-radius:5px;padding:1.5% 2%;font-size:clamp(13px,1.3vw,19px);color:#d7f2f3;margin-top:1%}.callout{border-color:#99a2f0;background:#99a2f010}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2%}.content-card{background:#ffffff08;border:1px solid #ffffff1b;border-radius:10px;padding:7%;min-width:0}.content-card h3{font-size:clamp(17px,1.75vw,26px);margin:8px 0 9px}.content-card p{font-size:clamp(12px,1.17vw,18px);color:var(--muted);line-height:1.5}.card-count{font-size:clamp(20px,2.3vw,35px);color:var(--accent);font-weight:800}.content-card.violet .card-count{color:var(--violet)}.content-card.amber .card-count{color:var(--amber)}.compare-table{display:grid;gap:0;width:100%;font-size:clamp(11px,1.15vw,17px)}.compare-table>div{display:grid;grid-template-columns:17% 29% 26% 28%;border-bottom:1px solid var(--line)}.compare-table>div>*{padding:15px 10px}.compare-head{background:#5b8d9f2a;color:var(--accent);font-weight:800}.compare-table>div:not(.compare-head){background:#ffffff06}.compare-table>div strong{font-size:1.08em}.footnote{color:#90aabd;font-size:clamp(10px,1.03vw,15px)}.model-diagram,.branch-diagram{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.big-model{border:2px solid #6eabb9;background:#15303b;border-radius:12px;padding:20px 36px;text-align:center;width:62%}.big-model small{color:var(--accent);letter-spacing:.14em}.model-core{font-size:clamp(18px,2vw,28px);font-weight:700;margin:5px 0 13px}.node-row{display:flex;justify-content:space-around;gap:8px}.node-row span{background:#ffffff13;border-radius:5px;padding:4px 12px;font-size:clamp(10px,1vw,14px)}.diagram-arrow,.connector-v{color:var(--accent);font-size:25px;line-height:1}.tuning-row,.branch-two{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini-box{display:flex;flex-direction:column;text-align:center;background:#ffffff08;padding:15px;border-radius:9px;border:1px solid var(--line);gap:5px}.mini-box b{font-size:clamp(15px,1.4vw,21px)}.mini-box span{font-size:clamp(11px,1.02vw,15px);color:var(--muted)}.mini-box.selected{border:2px solid var(--accent);background:#4ba4ad28}.equation{display:flex;align-items:center;justify-content:center;gap:16px;padding:3% 0}.eq-token{padding:22px 18px;background:#ffffff0d;border:1px solid #ffffff36;border-radius:10px;text-align:center;font-weight:700;font-size:clamp(17px,1.7vw,26px)}.eq-plus{font-size:clamp(20px,2.7vw,39px);color:var(--accent)}.accent-token{background:#52b7c92a;border-color:var(--accent)}.branch-input,.branch-output{padding:13px 35px;border:1px solid #789da7;border-radius:8px;background:#ffffff0b;font-size:clamp(16px,1.7vw,26px);font-weight:700}.branch-output{border-color:var(--accent);background:#60a9b625}.branch-two{grid-template-columns:1fr 1fr;width:78%}.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}.pipeline-step{position:relative;min-height:135px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#ffffff0a;border:1px solid #ffffff22;padding:7%;border-radius:10px;gap:3px}.pipeline-step b{font-size:clamp(15px,1.55vw,23px);color:var(--accent)}.pipeline-step strong{font-size:clamp(15px,1.6vw,24px)}.pipeline-step small{font-size:clamp(11px,1.02vw,15px);color:var(--muted)}.quote{background:#ffffff0b;padding:14px;border-radius:7px;font-size:clamp(15px,1.5vw,23px);font-weight:650}.three-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}.three-metrics .content-card{padding:5%}.data-mosaic{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.sample{border-radius:6px;padding:10px 22px;font-size:clamp(11px,1.1vw,17px);font-weight:650}.sample.ok{background:#65caac20;color:#86e6c8;border:1px solid #65caac55}.sample.bad{background:#ee9a8e1b;color:#f7a79a;border:1px dashed #ea8e7e88}.caption-demo{display:grid;grid-template-columns:35% 1fr;gap:3%;height:65%}.caption-art{background:radial-gradient(circle at 50% 40%,#d4e2e2,#9baeb8);border-radius:11px;position:relative;display:grid;place-items:center;overflow:hidden}.art-circle{width:55%;aspect-ratio:1;border-radius:50%;background:#f6f6f5ab;position:absolute}.art-bottle{width:23%;height:55%;border-radius:28% 28% 12% 12%;position:relative;z-index:1;background:linear-gradient(100deg,#718e96,#eceddf 45%,#b1bdbe 75%,#64808a);box-shadow:10px 12px 22px #526f7c6b}.art-bottle span{position:absolute;top:-19%;left:27%;width:46%;height:22%;background:#f0ede3;border-radius:7px 7px 0 0}.caption-art small{position:absolute;bottom:10px;color:#324e59;font-size:11px}.caption-details{display:flex;flex-direction:column;justify-content:center;gap:18px}.caption-label{font-size:clamp(12px,1.18vw,18px);color:var(--accent);font-weight:700}.caption-example{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:clamp(15px,1.65vw,25px);line-height:1.55;color:#e4f2f5}.tag-cloud{display:flex;gap:8px;flex-wrap:wrap}.tag-cloud span{padding:6px 15px;border-radius:6px;background:#748cba2c;border:1px solid #749cc17a;font-size:clamp(11px,1.08vw,16px)}.parameter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2%}.param{background:#ffffff08;border:1px solid var(--line);padding:3%;border-radius:8px}.param-key{color:var(--accent);font-weight:780;font-size:clamp(11px,1vw,15px)}.param h3{font-size:clamp(17px,1.7vw,25px);margin:5px 0}.param p{font-size:clamp(11px,1.07vw,16px);color:var(--muted)}.train-loop{display:flex;align-items:center;gap:9px;justify-content:space-between}.loop-node{flex:1;padding:18px 8px;text-align:center;border:1px solid var(--line);background:#ffffff0b;border-radius:7px;font-weight:700;font-size:clamp(12px,1.22vw,18px)}.train-loop>span{color:var(--accent)}.highlight-node{border-color:var(--accent);background:#6bd1de25}.monitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.monitor-grid .content-card{padding:5%}.chart-shell{height:57%;border:1px solid var(--line);border-radius:10px;background:#ffffff05;padding:1% 4% 0}.chart-shell svg{width:100%;height:90%}.chart-caption{text-align:center;font-size:clamp(10px,1vw,14px);color:#8ca4b6}.two-col.slim .panel{padding:3%;gap:4px}.state-marker{color:var(--accent);letter-spacing:.1em;font-size:clamp(12px,1.2vw,17px);font-weight:800}.state-marker.overfit{color:#ffc08e}.small-caption{margin-top:auto;color:#85a0b0;font-size:clamp(11px,1vw,15px)}.test-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:3%}.fixed-area,.variable-area{background:#ffffff07;padding:5%;border:1px solid var(--line);border-radius:10px}.fixed-area h3,.variable-area h3{font-size:clamp(19px,1.8vw,27px);margin-bottom:12px}.variant-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}.variant-row div{background:#5e9da525;border:1px solid #6bc4cf66;text-align:center;border-radius:6px;padding:11px 3px;font-size:clamp(12px,1.1vw,16px)}.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.score-grid .content-card{padding:4%}.final-steps{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.final-steps span{font-size:clamp(13px,1.2vw,18px);border:1px solid #65c6cd77;background:#63bdc31d;padding:11px 15px;border-radius:7px}.final-steps i{font-style:normal;color:var(--accent)}.final-statement{font-size:clamp(24px,2.9vw,43px);line-height:1.43;font-weight:760;text-align:center;max-width:88%;margin:7% auto 2%}.final-statement span{color:var(--accent)}.final-subtext{text-align:center;color:var(--muted);font-size:clamp(15px,1.5vw,22px)}
+#controls{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;color:#acc1d0;font-size:13px;z-index:100;background:#0e1726df;padding:7px 11px;border-radius:25px;border:1px solid #344554;backdrop-filter:blur(10px)}#controls button{background:#ffffff12;color:var(--fg);border:1px solid #ffffff20;border-radius:20px;cursor:pointer;padding:4px 12px}#controls button:hover{background:#ffffff2a}#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#75d7df,#a99bff);z-index:200;transition:width .18s}#speaker-notes{display:none;position:fixed;right:20px;bottom:60px;width:min(540px,80vw);background:#1c2a3d;border:1px solid #62758b;border-radius:10px;padding:18px;z-index:200;color:#d4e4ee;font-size:15px;line-height:1.55;box-shadow:0 10px 30px #0008}#speaker-notes.visible{display:block}#speaker-notes b{display:block;color:var(--accent);margin-bottom:7px}#help{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;background:#132033;border:1px solid #66828d;border-radius:12px;padding:28px;max-width:90vw;box-shadow:0 22px 80px #000c;line-height:2}#help.visible{display:block}#help h3{margin-bottom:12px}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.key{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;padding:1px 8px;border-radius:5px;margin-right:5px;font-family:monospace}#help button{margin-top:15px;border:1px solid #ffffff40;background:#ffffff10;color:var(--fg);padding:8px 20px;border-radius:6px;cursor:pointer}
+@media(max-width:800px){#deck{padding:8px}.slide{width:calc(100vw - 12px);max-height:calc(100vh - 65px);padding:3% 4%;border-radius:7px}.slide h2{margin-bottom:2%}.slide-body{gap:1.2%}.pipeline-step{min-height:0}.panel{gap:5px}.panel li{margin-bottom:1px}.agenda-item{padding:1% 2%}.grid3 .content-card{padding:5%}}
+@media print{html,body{overflow:visible;background:white}#deck{display:block;height:auto;padding:0}.slide{display:flex!important;width:100%;height:100vh;max-height:none;aspect-ratio:16/9;page-break-after:always;break-after:page;border:0;border-radius:0;box-shadow:none}#controls,#progress,#speaker-notes,#help{display:none!important}}
+</style><style>
+/* SWISS / NEO-INTERNATIONAL — editorial slide system */
+:root{color-scheme:light;--bg:#f4f2ed;--panel:#f4f2ed;--panel2:#e9e6df;--fg:#1a1a19;--muted:#666660;--line:#bbb9b1;--accent:#d93924;--violet:#d93924;--amber:#ad3827;--fs:clamp(14px,1.35vw,22px)}
+html,body{background:#1b1b1b!important;color:var(--fg)!important;font-family:Arial,Helvetica,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif!important;cursor:pointer;user-select:none}
+#deck{height:100dvh;width:100vw;padding:0!important;display:grid;place-items:center;overflow:hidden;background:#1b1b1b}
+.slide{width:min(100vw,177.7778dvh)!important;height:min(100dvh,56.25vw)!important;max-height:none!important;aspect-ratio:16/9!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#f4f2ed!important;padding:4.1% 5.1% 3.2% 5.1%!important;position:relative;overflow:hidden;isolation:isolate;gap:0!important}
+.slide::before{content:''!important;position:absolute!important;inset:7% 5.1% auto 5.1%!important;width:auto!important;height:1px!important;background:#1a1a19!important;z-index:3}
+.slide::after{content:attr(data-index);position:absolute;top:3%;right:5.1%;font-size:clamp(10px,.85vw,15px);font-weight:700;line-height:1;color:#242424;letter-spacing:.04em}
+.slide.active{display:flex!important}
+.slide h2{font-size:clamp(31px,3.35vw,72px)!important;letter-spacing:-.065em!important;font-weight:800!important;line-height:1.06!important;max-width:90%;margin:3% 0 2.5%!important;color:#161616!important}
+.slide.hero h2{font-size:clamp(60px,7.3vw,150px)!important;max-width:88%;line-height:.96!important;letter-spacing:-.08em!important;margin-top:7%!important}
+.section-pill{font-size:clamp(10px,1vw,18px)!important;line-height:1.1!important;letter-spacing:.005em!important;text-transform:none!important;color:#d93924!important;font-weight:800!important;margin:0!important;padding-top:1.7%!important;z-index:2}
+.kicker{font-size:clamp(10px,.9vw,16px)!important;font-family:Arial,Helvetica,sans-serif;color:#555!important;letter-spacing:.025em!important;margin-top:1.0%!important;margin-bottom:0!important;z-index:2}
+.slide-body{font-size:var(--fs)!important;color:#1a1a19!important;line-height:1.42!important;justify-content:center!important;gap:2.1%!important;min-height:0!important;z-index:1}
+.slide-footer{margin-top:auto!important;border-top:1px solid #b4b1a9!important;padding-top:1.25%!important;font-size:clamp(10px,.78vw,15px)!important;font-weight:700!important;color:#55534f!important;letter-spacing:.01em!important;text-transform:uppercase}
+.slide-footer span:last-child{color:#d93924!important}
+.hero-copy{font-size:clamp(18px,2.1vw,39px)!important;color:#494843!important;line-height:1.3!important;max-width:64%!important}
+.hero-outline{bottom:15%!important;gap:0!important;border-top:1px solid #1c1c1b;border-bottom:1px solid #1c1c1b;left:0!important;width:80%;}
+.hero-outline span{background:transparent!important;border:0!important;border-right:1px solid #1c1c1b!important;border-radius:0!important;padding:11px 16px!important;color:#1b1b1b!important;font-size:clamp(11px,1.05vw,20px)!important}
+.hero-decoration{inset:8% -13% 2% 60%!important;opacity:.84}
+.orb{border-radius:0!important;transform:rotate(-20deg)!important;border-color:#d93924!important;background:transparent!important}
+.orb1{width:85%!important;top:17%!important;right:8%!important;height:65%;aspect-ratio:auto;transform:rotate(24deg)!important;background:#d93924!important}
+.orb2{width:70%!important;top:30%!important;right:22%!important;height:45%;aspect-ratio:auto;border:13px solid #1d1d1c!important;transform:rotate(-30deg)!important}
+.orb3{width:41%!important;top:43%!important;right:35%!important;height:25%;aspect-ratio:auto;border:7px solid #f4f2ed!important;transform:rotate(25deg)!important}
+.ornament-label{color:#222!important;font-weight:800;right:35%!important;bottom:4%!important}
+/* Quiet grid and type for dense instructional pages */
+.panel,.content-card,.param,.mini-box,.pipeline-step,.loop-node,.agenda-item,.eq-token,.big-model,.branch-input,.branch-output,.quote,.sample,.tag-cloud span,.chips span,.fixed-area,.variable-area,.chart-shell{background:transparent!important;border-color:#b3b0a7!important;border-radius:0!important;box-shadow:none!important;color:#171717!important}
+.panel,.content-card,.param,.mini-box,.pipeline-step{border-top:2px solid #1a1a1a!important;border-right:0!important;border-bottom:0!important;border-left:0!important}
+.panel-accent{border-top-color:#d93924!important}
+.panel{padding:3% 0!important;gap:10px!important}
+.panel h3,.content-card h3,.param h3,.mini-box b{color:#151515!important;font-weight:800!important;letter-spacing:-.035em!important}
+.panel p,.panel li,.content-card p,.param p,.mini-box span,.agenda-item p,.pipeline-step small,.small-caption,.footnote{color:#585650!important}
+.panel-eyebrow,.card-count,.param-key,.pipeline-step b,.agenda-index,.caption-label{color:#d93924!important;font-weight:800!important}
+.panel-eyebrow{letter-spacing:.03em!important}
+.panel li{margin-bottom:7px!important}
+.chips span,.tag-cloud span{padding:6px 9px!important;border:1px solid #b9b5aa!important;border-radius:0!important;font-size:clamp(10px,.93vw,16px)!important;color:#34332f!important}
+.takeaway,.callout{background:transparent!important;border-left:5px solid #d93924!important;color:#262523!important;border-radius:0!important;padding:1% 2%!important;font-weight:700!important}
+.callout{border-color:#111!important}
+.agenda{gap:0!important;border-top:2px solid #1a1a1a!important}
+.agenda-item{border:0!important;border-bottom:1px solid #a9a69f!important;grid-template-columns:7% 1fr 13%!important;gap:2%!important;padding:1.25% 1%!important}
+.agenda-item h3{font-size:clamp(17px,2vw,32px)!important;font-weight:800}
+.agenda-item strong{color:#1e1e1e!important;font-weight:800!important}
+.two-col,.grid3,.parameter-grid,.score-grid,.three-metrics{gap:3%!important}
+.content-card{padding:5% 0!important}
+.card-count{font-size:clamp(24px,3vw,56px)!important}
+.compare-head{background:#1d1d1c!important;color:#f4f2ed!important}
+.compare-table>div:not(.compare-head){background:transparent!important}
+.compare-table>div{border-bottom:1px solid #b8b4aa!important}
+.compare-table>div>*{padding:11px 10px!important;color:inherit}
+.compare-head>*{color:#f4f2ed!important}
+.big-model,.mini-box,.eq-token,.branch-input,.branch-output,.quote{background:#e6e3db!important;border:1px solid #929089!important}
+.big-model{border-left:6px solid #d93924!important}
+.big-model small,.node-row span,.diagram-arrow,.connector-v,.eq-plus{color:#d93924!important}
+.node-row span{background:#f4f2ed!important;border:1px solid #bab7ae!important}
+.mini-box.selected,.accent-token,.branch-output{border-color:#d93924!important;background:#ead8d2!important}
+.pipeline{gap:2.5%!important}
+.pipeline-step{padding:5%!important;min-height:115px!important}
+.caption-art{background:#d8d6ce!important;border-radius:0!important}
+.caption-art small{color:#404040!important}
+.caption-example{color:#1b1b1b!important;font-weight:700!important}
+.tag-cloud span{background:transparent!important}
+.sample.ok{background:#d9e5dc!important;color:#285341!important;border:1px solid #8ba995!important}.sample.bad{background:#f1dcd7!important;color:#9c3522!important;border:1px solid #d5998f!important}
+.chart-shell{border:1px solid #bbb6ac!important;background:#ebe8df!important;padding:10px!important}
+.chart-shell svg{color:#222!important;max-height:36vh!important}.chart-shell svg path[stroke='#67e8f9']{stroke:#d93924!important}
+.chart-caption{color:#666!important}
+.state-marker{color:#d93924!important;border-color:#d93924!important;background:transparent!important}
+.final-steps{border-top:2px solid #171717!important;border-bottom:2px solid #171717!important;padding:2% 0!important}
+.final-steps span{color:#1b1b1b!important;background:transparent!important;border:0!important;border-radius:0!important;font-weight:800!important}.final-steps i{color:#d93924!important}
+.final-statement{color:#1a1a1a!important;font-size:clamp(25px,3.1vw,56px)!important;line-height:1.16!important;font-weight:800!important;letter-spacing:-.04em!important}
+.final-statement span{color:#d93924!important}
+.final-subtext{color:#54514d!important}
+.quote{font-weight:750!important}
+/* Full-page editorial section moments */
+.slide.feature-slide:not(.hero) h2{font-size:clamp(42px,4.8vw,98px)!important;max-width:92%;letter-spacing:-.07em!important}
+.slide.feature-slide:not(.hero) .section-pill{color:#d93924!important}
+.slide.feature-slide:not(.hero)::before{height:2px!important}
+.slide.feature-slide:not(.hero) .slide-body{justify-content:center!important}
+/* Make charts, tables and diagrams inherit high-contrast Swiss palette */
+.slide svg text{fill:#353430!important}
+.slide svg path[stroke='#67e8f9']{stroke:#d93924!important}
+.slide svg line{stroke:#79766e}
+/* Presentation projected and mobile sizes */
+@media(max-width:800px){.slide{padding:3.4% 5.2% 2.7%!important}.slide h2{font-size:clamp(20px,3.8vw,34px)!important;margin:2% 0 2%!important}.slide.hero h2{font-size:clamp(32px,7.2vw,64px)!important}.section-pill{padding-top:1%!important;font-size:clamp(7px,1.1vw,12px)!important}.kicker{font-size:clamp(7px,.9vw,10px)!important}.slide-body{font-size:clamp(9px,1.65vw,15px)!important}.panel p,.panel li,.content-card p,.param p{font-size:clamp(8px,1.35vw,13px)!important}.slide-footer{font-size:clamp(7px,.9vw,10px)!important}.panel{gap:4px!important}.panel li{margin-bottom:1px!important}.slide.feature-slide:not(.hero) h2{font-size:clamp(28px,5vw,48px)!important}}
+@media(prefers-reduced-motion:no-preference){.slide.active{animation:slide-in .22s ease-out both}@keyframes slide-in{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+</style><style>
+/* Swiss editorial filmstrip / Lightroom-inspired thumbnail navigator */
+.filmstrip{position:fixed;z-index:200;bottom:0;left:0;width:100%;height:184px;background:#161615;color:#f4f2ed;border-top:2px solid #d93924;transform:translateY(calc(100% + 3px));opacity:0;pointer-events:none;transition:transform .27s cubic-bezier(.2,.8,.2,1),opacity .22s ease;display:flex;flex-direction:column;font-family:Inter,'Helvetica Neue',Arial,sans-serif;box-shadow:0 -18px 50px #0004}
+.filmstrip.visible,.filmstrip:focus-within{transform:translateY(0);opacity:1;pointer-events:auto}
+.filmstrip-head{height:29px;min-height:29px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px;font-size:10px;font-weight:750;letter-spacing:.13em;border-bottom:1px solid #ffffff25;color:#a8a7a2;text-transform:uppercase;user-select:none}
+.filmstrip-head strong{color:#f4f2ed;font-weight:750;font-variant-numeric:tabular-nums}
+.filmstrip-scroller{height:155px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;gap:11px;padding:10px 24px 13px;scrollbar-width:thin;scrollbar-color:#77736c #242422;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.filmstrip-scroller::-webkit-scrollbar{height:6px}.filmstrip-scroller::-webkit-scrollbar-thumb{background:#77736c}.filmstrip-scroller::-webkit-scrollbar-track{background:#242422}
+.filmstrip-item{flex:0 0 196px;width:196px;height:126px;display:flex;flex-direction:column;gap:4px;border:0;background:transparent;color:#aaa9a5;padding:0;cursor:pointer;text-align:left;outline-offset:3px}
+.filmstrip-thumb{height:108px;width:192px;position:relative;overflow:hidden;background:#f4f2ed;border:2px solid transparent;box-shadow:0 0 0 1px #5e5b55;transition:border-color .15s,box-shadow .15s}
+.filmstrip-item:hover .filmstrip-thumb{box-shadow:0 0 0 1px white}
+.filmstrip-item.selected .filmstrip-thumb{border-color:#d93924;box-shadow:0 0 0 2px #d93924}
+.filmstrip-item:focus-visible .filmstrip-thumb{border-color:white}
+.filmstrip-preview{position:absolute;left:0;top:0;width:960px;height:540px;transform:scale(.2);transform-origin:top left;pointer-events:none;overflow:hidden}
+.filmstrip-preview .slide{display:flex!important;position:relative!important;width:960px!important;min-width:960px!important;max-width:none!important;height:540px!important;max-height:none!important;aspect-ratio:auto!important;box-shadow:none!important;margin:0!important;transform:none!important;animation:none!important}
+.filmstrip-preview .slide .slide-body{min-height:0!important}
+.filmstrip-caption{width:192px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;font-size:10px;line-height:12px;font-weight:650}
+.filmstrip-caption b{color:#d93924;font-variant-numeric:tabular-nums}.filmstrip-caption span{overflow:hidden;text-overflow:ellipsis}
+.filmstrip-item.selected .filmstrip-caption{color:white}
+@media(max-width:700px){.filmstrip{height:151px}.filmstrip-scroller{height:122px;padding:8px 15px 10px;gap:9px}.filmstrip-item{flex-basis:156px;width:156px;height:105px}.filmstrip-thumb{width:152px;height:85.5px}.filmstrip-preview{transform:scale(.15833)}.filmstrip-caption{width:152px}.filmstrip-head{padding:0 15px}}
+@media(prefers-reduced-motion:reduce){.filmstrip,.filmstrip-scroller,.filmstrip-thumb{transition:none;scroll-behavior:auto}}
+</style></head><body><main aria-label="LoRA 训练入门演示文稿" id="deck"><section aria-label="第 1 页：LoRA 训练入门" class="slide hero feature-slide" data-index="1" data-notes="开场：不需要机器学习基础，重点理解训练逻辑而非软件按钮。"><div class="section-pill">开场</div><div class="kicker">60 MIN · DESIGNER INTRO</div><h2>LoRA 训练入门</h2><div class="slide-body">
+<div class="hero-copy">从原理到实践：理解一个 LoRA 模型如何被训练、如何被验证。</div>
+<div class="hero-outline"><span>01 认识 LoRA</span><span>02 基本原理</span><span>03 训练流程</span><span>04 结果评价</span></div>
+<div class="hero-decoration"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="ornament-label">DATA → TRAIN → TEST</div></div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>01 / 20</span></div></section>
+
+<section aria-label="第 2 页：为什么有了 Prompt，还需要训练？" class="slide feature-slide" data-index="2" data-notes="先问听众：同一句提示词，为什么不容易生成完全一致的视觉语言？"><div class="section-pill">01 认识 LoRA</div><div class="kicker">01 / 10 MIN</div><h2>为什么有了 Prompt，还需要训练？</h2><div class="slide-body">
+<div class="two-col"><div class="panel"><div class="panel-eyebrow">通用生成</div><h3>“大致符合”</h3><p>基础模型知道很多视觉概念，但不一定稳定理解你想要的特定风格、对象或表现规则。</p><div class="chips"><span>表达存在歧义</span><span>输出存在波动</span><span>特征难以重复</span></div></div><div class="panel panel-accent"><div class="panel-eyebrow">有针对性的适配</div><h3>“更容易稳定接近目标”</h3><p>通过训练样本，让模型习得某组视觉规律，再由 Prompt 组合生成。</p><div class="chips"><span>风格倾向</span><span>对象特征</span><span>输出一致性</span></div></div></div>
+<div class="takeaway">LoRA 不是替代 Prompt，而是为 Prompt 增加一种可复用的视觉能力。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>02 / 20</span></div></section>
+<section aria-label="第 3 页：Prompt、参考图与 LoRA 的区别" class="slide" data-index="3" data-notes=""><div class="section-pill">01 认识 LoRA</div><div class="kicker">概念辨析</div><h2>Prompt、参考图与 LoRA 的区别</h2><div class="slide-body">
+<div class="compare-table"><div class="compare-head"><span>方式</span><span>如何影响生成</span><span>优势</span><span>局限</span></div>
+<div><strong>Prompt</strong><span>用文本描述需求</span><span>快速、灵活</span><span>抽象特征难以精确复述</span></div>
+<div><strong>参考图</strong><span>在推理时提供视觉约束</span><span>直观、无需训练</span><span>依赖具体模型与参考机制</span></div>
+<div><strong>LoRA</strong><span>将样本规律写入增量权重</span><span>可复用、可组合</span><span>需要数据、训练与测试</span></div></div>
+<div class="footnote">三者并非互斥，通常可以在同一工作流中组合使用。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>03 / 20</span></div></section>
+<section aria-label="第 4 页：LoRA 可以学习哪些东西？" class="slide" data-index="4" data-notes=""><div class="section-pill">01 认识 LoRA</div><div class="kicker">适用范围</div><h2>LoRA 可以学习哪些东西？</h2><div class="slide-body">
+<div class="grid3"><div class="content-card cyan"><div class="card-count">A</div><h3>视觉风格</h3><p>笔触、线条、质感、光影与整体视觉语言。</p></div><div class="content-card violet"><div class="card-count">B</div><h3>对象特征</h3><p>特定外形、服饰、局部标志和外观规律。</p></div><div class="content-card amber"><div class="card-count">C</div><h3>表现方式</h3><p>构图偏好、渲染形式、特定场景的视觉倾向。</p></div></div>
+<div class="takeaway">“学会某种外观规律” ≠ “理解三维结构、物理或工程约束”。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>04 / 20</span></div></section>
+
+<section aria-label="第 5 页：先认识基础模型与微调" class="slide" data-index="5" data-notes=""><div class="section-pill">02 基本原理</div><div class="kicker">02 / 10 MIN</div><h2>先认识基础模型与微调</h2><div class="slide-body">
+<div class="model-diagram"><div class="big-model"><small>BASE MODEL</small><div class="model-core">通用图像生成能力</div><div class="node-row"><span>概念</span><span>结构</span><span>纹理</span><span>风格</span><span>光影</span></div></div><div class="diagram-arrow">↓</div><div class="tuning-row"><div class="mini-box"><b>从头训练</b><span>成本高、数据量大</span></div><div class="mini-box"><b>全量微调</b><span>调整大量模型参数</span></div><div class="mini-box selected"><b>LoRA 微调</b><span>仅训练一组低秩增量权重</span></div></div></div>
+<div class="takeaway">LoRA 属于参数高效微调（PEFT）的一种实现方式。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>05 / 20</span></div></section>
+<section aria-label="第 6 页：LoRA 实际改变了什么？" class="slide feature-slide" data-index="6" data-notes=""><div class="section-pill">02 基本原理</div><div class="kicker">直觉理解</div><h2>LoRA 实际改变了什么？</h2><div class="slide-body">
+<div class="equation"><span class="eq-token">原始权重 W</span><span class="eq-plus">+</span><span class="eq-token accent-token">低秩增量 ΔW</span><span class="eq-plus">=</span><span class="eq-token">适配后的权重</span></div>
+<div class="two-col"><div class="panel"><div class="panel-eyebrow">基本思想</div><p>冻结基础模型的主要参数，训练规模更小的增量矩阵，以低秩方式近似需要的权重变化。</p></div><div class="panel"><div class="panel-eyebrow">实际好处</div><p>显著减少需要更新的参数和保存体积；实际显存、速度收益仍取决于模型与训练实现。</p></div></div>
+<div class="footnote">经典 LoRA 写法：W′ = W + (α / r) · B A；先理解“增量适配”即可。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>06 / 20</span></div></section>
+
+<section aria-label="第 7 页：训练是一条完整的数据链路" class="slide" data-index="7" data-notes=""><div class="section-pill">03 训练流程</div><div class="kicker">03 / 25 MIN</div><h2>训练是一条完整的数据链路</h2><div class="slide-body">
+<div class="pipeline"><div class="pipeline-step"><b>01</b><strong>确定目标</strong><small>明确 T2I / I2I 任务</small></div><div class="pipeline-step"><b>02</b><strong>gallery-dl</strong><small>获取合法图片素材</small></div><div class="pipeline-step"><b>03</b><strong>Lineage</strong><small>数据清洗与标准化</small></div><div class="pipeline-step"><b>04</b><strong>Docker + VL</strong><small>自动打标与人工复核</small></div><div class="pipeline-step"><b>05</b><strong>AI Toolkit</strong><small>配置并执行训练</small></div><div class="pipeline-step"><b>06</b><strong>标准测试</strong><small>评估并迭代</small></div></div>
+<div class="takeaway">这六步相互影响。训练参数无法自动修复所有数据问题。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>07 / 20</span></div></section>
+
+<section aria-label="第 8 页：图片资源：数量之外，先看分布" class="slide" data-index="8" data-notes=""><div class="section-pill">03 训练流程</div><div class="kicker">步骤 02</div><h2>图片资源：数量之外，先看分布</h2><div class="slide-body">
+<div class="three-metrics"><div class="content-card"><div class="card-count">01</div><h3>相关性</h3><p>样本是否真的体现目标特征？</p></div><div class="content-card"><div class="card-count">02</div><h3>覆盖度</h3><p>视角、主体、构图、场景是否覆盖预期用途？</p></div><div class="content-card"><div class="card-count">03</div><h3>一致性</h3><p>是否有相互矛盾的标注或画面规律？</p></div></div>
+<div class="data-mosaic"><span class="sample ok">清晰</span><span class="sample ok">多样</span><span class="sample bad">重复</span><span class="sample ok">目标一致</span><span class="sample bad">低质</span><span class="sample ok">可解释</span></div>
+<div class="footnote">素材应遵守版权、许可与保密要求；不要未经授权使用公司机密素材或受限制内容。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>08 / 20</span></div></section>
+<section aria-label="第 9 页：图片标准化不是“全部变一样”" class="slide feature-slide" data-index="9" data-notes=""><div class="section-pill">03 训练流程</div><div class="kicker">步骤 03</div><h2>图片标准化不是“全部变一样”</h2><div class="slide-body">
+<div class="two-col"><div class="panel"><h3>应该统一的</h3><ul><li>文件完整性与基本质量</li><li>适当的尺寸与裁切规则</li><li>主体清晰、无意外水印或污损</li><li>格式、命名和数据组织</li></ul></div><div class="panel panel-accent"><h3>应当保留的</h3><ul><li>与用途有关的视角变化</li><li>合理的构图与光照多样性</li><li>希望模型泛化的主体变化</li><li>真正具有学习价值的差异</li></ul></div></div>
+<div class="takeaway">标准化的目标是减少无关噪声，不是消灭有用变化。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>09 / 20</span></div></section>
+<section aria-label="第 10 页：Caption：告诉模型“图里有什么”" class="slide" data-index="10" data-notes=""><div class="section-pill">03 训练流程</div><div class="kicker">步骤 04</div><h2>Caption：告诉模型“图里有什么”</h2><div class="slide-body">
+<div class="caption-demo"><div class="caption-art"><div class="art-circle"></div><div class="art-bottle"><span></span></div><small>示意图 · 非真实训练样本</small></div><div class="caption-details"><span class="caption-label">示例 Caption</span><p class="caption-example">a minimalist product photograph of a ceramic bottle, white background, soft studio lighting, front view</p><div class="tag-cloud"><span>对象</span><span>材质</span><span>背景</span><span>光照</span><span>视角</span></div></div></div>
+<div class="takeaway">标签不是越长越好；关键是有明确策略，让“要学的”和“要控制的”特征合理区分。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>10 / 20</span></div></section>
+
+<section aria-label="第 11 页：训练参数：先抓住关键变量" class="slide" data-index="11" data-notes=""><div class="section-pill">03 训练流程</div><div class="kicker">步骤 05</div><h2>训练参数：先抓住关键变量</h2><div class="slide-body">
+<div class="parameter-grid"><div class="param"><span class="param-key">Rank / Alpha</span><h3>适配容量与缩放</h3><p>影响可学习的增量表达能力和实际权重强度；具体行为与实现有关。</p></div><div class="param"><span class="param-key">Learning Rate</span><h3>每次更新的幅度</h3><p>过大可能不稳定，过小可能学习不足或效率低。</p></div><div class="param"><span class="param-key">Epoch / Steps</span><h3>数据被训练的次数</h3><p>决定训练持续程度，但不是越多越好。</p></div><div class="param"><span class="param-key">Batch Size</span><h3>每次看到多少样本</h3><p>影响显存占用、梯度噪声和训练效率。</p></div></div>
+<div class="footnote">Optimizer、Scheduler、分辨率、精度及模型组件训练策略也会影响结果，本次先建立参数地图。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>11 / 20</span></div></section>
+
+
+<section aria-label="第 12 页：gallery-dl：批量获取图片资源" class="slide" data-index="12" data-notes="展示命令行用法即可，避免现场网络爬取引发不确定性。输入应使用有权下载的素材页面。"><div class="section-pill">03 训练流程</div><div class="kicker">工具 01 · 开源</div><h2>gallery-dl：批量获取图片资源</h2><div class="slide-body">
+<div class="two-col"><div class="panel panel-accent"><div class="panel-eyebrow">PROJECT · OPEN SOURCE</div><h3>gallery-dl</h3><p>面向多种受支持图站的命令行图片集下载工具；提供站点提取器、命名和目录组织配置。</p><div class="quote" style="font-size:clamp(12px,1.13vw,17px)">gallery-dl [URL]</div><p>github.com/mikf/gallery-dl ↗</p></div><div class="panel"><h3>放在训练流程的哪里？</h3><ul><li>下载允许获取的公开素材</li><li>按来源、主题建立初始目录</li><li>保留来源和筛选依据</li><li>将原始素材交给 Lineage 处理</li></ul></div></div>
+<div class="footnote">不是“任意网站通用爬虫”；站点支持情况会变化。遵守网站服务条款、版权许可、个人隐私及访问限制。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>12 / 20</span></div></section>
+<section aria-label="第 13 页：Lineage：把图片转为可训练数据" class="slide" data-index="13" data-notes="建议替换为你自己的 Lineage 工作流截图，当前页面无需素材也可讲清楚 Pipeline 的作用。"><div class="section-pill">03 训练流程</div><div class="kicker">工具 02 · 内部</div><h2>Lineage：把图片转为可训练数据</h2><div class="slide-body">
+<div class="two-col"><div class="panel panel-accent"><div class="panel-eyebrow">INTERNAL WORKFLOW</div><h3>Lineage 图片处理 Pipeline</h3><p>使用你已有的自建工作流，作为从原始素材到标准化训练数据集的处理环节。</p><div class="chips"><span>素材输入</span><span>统一处理规则</span><span>结果检查</span><span>数据集输出</span></div></div><div class="panel"><h3>分享时重点讲什么？</h3><ul><li>为什么需要可重复的图像标准化流程</li><li>输入与输出的数据组织规范</li><li>人工筛选与自动化处理的分工</li><li>如何保证同一套规则可重复执行</li></ul></div></div>
+<div class="takeaway">这里讲的是内部工具链定位；具体节点、算法和自动化能力以 Lineage 实际实现为准。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>13 / 20</span></div></section>
+<section aria-label="第 14 页：Docker + VL：从图片生成 Caption" class="slide" data-index="14" data-notes="可说明 VL 是 Vision-Language Model。避免断言具体模型名称、许可证或 Lineage 调用机制。"><div class="section-pill">03 训练流程</div><div class="kicker">工具 03 · 内部</div><h2>Docker + VL：从图片生成 Caption</h2><div class="slide-body">
+<div class="two-col"><div class="panel panel-accent"><div class="panel-eyebrow">PRIVATE DEPLOYMENT</div><h3>Docker 内部署 VL 打标服务</h3><p>调用内部部署的视觉语言模型，根据图像和预设要求生成初始 Caption，再由人工复核。</p><div class="chips"><span>图像输入</span><span>打标指令</span><span>VL 生成</span><span>人工审核</span></div></div><div class="panel"><h3>为什么要这一层？</h3><ul><li>降低大量图片手工描述的成本</li><li>按统一描述规则输出 Caption</li><li>便于形成批量处理工作流</li><li>减少信息遗漏，但不消除模型幻觉</li></ul></div></div>
+<div class="callout">私有部署不等于模型权重必然闭源；数据安全还取决于网络、日志、存储及权限配置。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>14 / 20</span></div></section>
+<section aria-label="第 15 页：AI Toolkit：实际执行 LoRA 训练" class="slide" data-index="15" data-notes="不要把 AI Toolkit 的所有基础模型支持等同于所有训练方式支持，实际以对应版本配置为准。"><div class="section-pill">03 训练流程</div><div class="kicker">工具 04 · 开源</div><h2>AI Toolkit：实际执行 LoRA 训练</h2><div class="slide-body">
+<div class="two-col"><div class="panel panel-accent"><div class="panel-eyebrow">PROJECT · OPEN SOURCE</div><h3>ostris / ai-toolkit</h3><p>针对扩散模型微调的开源训练工具，提供训练配置、数据集输入、训练执行和阶段输出等能力。</p><p>github.com/ostris/ai-toolkit ↗</p></div><div class="panel"><h3>演示的操作主线</h3><ul><li>选择兼容的基础模型和训练方式</li><li>导入图像、Caption 或条件数据</li><li>设置 Rank、学习率和训练步数</li><li>查看日志、保存 Checkpoint</li></ul></div></div>
+<div class="takeaway">不同基础模型、训练任务和版本支持的配置不同，不能用一份参数模板覆盖所有情况。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>15 / 20</span></div></section>
+<section aria-label="第 16 页：当前训练方向：T2I 与 I2I" class="slide" data-index="16" data-notes="区分训练任务与推理模式。不要把“能图生图”直接解释为“任何 LoRA 都支持成对 I2I 训练”。"><div class="section-pill">03 训练流程</div><div class="kicker">训练方向</div><h2>当前训练方向：T2I 与 I2I</h2><div class="slide-body">
+<div class="two-col"><div class="panel"><div class="panel-eyebrow">TEXT → IMAGE</div><h3>T2I · 文生图</h3><p>主要学习文本概念与目标视觉特征之间的联系。</p><div class="quote" style="font-size:clamp(12px,1.2vw,18px)">Caption + 目标图片 → 训练</div><div class="chips"><span>风格</span><span>对象</span><span>表现形式</span></div></div><div class="panel panel-accent"><div class="panel-eyebrow">IMAGE → IMAGE</div><h3>I2I · 图生图</h3><p>关注输入图像条件与目标结果之间的映射，例如结构保留、视觉转换与编辑。</p><div class="quote" style="font-size:clamp(12px,1.2vw,18px)">条件图像 + 目标图片 → 训练*</div><div class="chips"><span>视觉转换</span><span>受控编辑</span><span>结构引导</span></div></div></div>
+<div class="footnote">*I2I 不是单一训练格式：是否需要成对图片、遮罩或其他条件，取决于基础模型及训练方案。也可以在图生图推理中使用 T2I 训练的 LoRA。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>16 / 20</span></div></section>
+<section aria-label="第 17 页：Loss 曲线能告诉我们什么？" class="slide feature-slide" data-index="17" data-notes=""><div class="section-pill">04 结果评价</div><div class="kicker">04 / 15 MIN</div><h2>Loss 曲线能告诉我们什么？</h2><div class="slide-body">
+<div class="chart-shell"><svg aria-label="示意性的训练 Loss 随步骤下降并波动的曲线" role="img" viewbox="0 0 690 260"><line opacity=".55" stroke="currentColor" x1="52" x2="52" y1="18" y2="220"></line><line opacity=".55" stroke="currentColor" x1="52" x2="665" y1="220" y2="220"></line><g opacity=".1" stroke="currentColor"><line x1="52" x2="665" y1="70" y2="70"></line><line x1="52" x2="665" y1="130" y2="130"></line><line x1="52" x2="665" y1="185" y2="185"></line></g><path d="M55 38 L77 69 L96 53 L119 93 L143 81 L163 115 L187 98 L213 135 L235 119 L260 153 L288 145 L310 163 L335 154 L359 175 L380 163 L402 177 L431 171 L456 188 L477 180 L500 190 L523 183 L548 195 L570 187 L598 194 L625 189 L653 194" fill="none" stroke="#67e8f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><text fill="currentColor" font-size="13" x="13" y="22">Loss</text><text fill="currentColor" font-size="13" x="570" y="251">Training step</text></svg><div class="chart-caption">示意趋势（非真实训练记录）</div></div>
+<div class="two-col slim"><div class="panel"><h3>它能帮助判断</h3><p>训练过程是否异常、优化是否有进展，以及不同阶段的趋势。</p></div><div class="panel"><h3>它不能直接证明</h3><p>生成质量更好、没有过拟合，或已达到具体设计目标。</p></div></div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>17 / 20</span></div></section>
+<section aria-label="第 18 页：欠拟合与过拟合" class="slide" data-index="18" data-notes=""><div class="section-pill">04 结果评价</div><div class="kicker">关键辨析</div><h2>欠拟合与过拟合</h2><div class="slide-body">
+<div class="two-col"><div class="panel"><div class="state-marker insufficient">UNDERFIT</div><h3>训练不足 / 欠拟合</h3><p>目标特征没有被充分学习，结果与基础模型相近，触发效果不稳定。</p><div class="small-caption">可能涉及：训练强度不足、数据与目标不匹配、配置问题。</div></div><div class="panel panel-accent"><div class="state-marker overfit">OVERFIT</div><h3>过拟合 / 记忆化</h3><p>重复训练画面或固定背景，难以迁移到未见过的主体、视角与场景。</p><div class="small-caption">可能涉及：数据过窄、重复过高、训练过久等。</div></div></div>
+<div class="takeaway">两者要结合生成样本和验证任务判断，仅凭训练 Loss 不能下定论。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>18 / 20</span></div></section>
+<section aria-label="第 19 页：对比之前，先固定条件" class="slide" data-index="19" data-notes=""><div class="section-pill">04 结果评价</div><div class="kicker">标准化测试</div><h2>对比之前，先固定条件</h2><div class="slide-body">
+<div class="test-layout"><div class="fixed-area"><h3>固定变量</h3><div class="chips"><span>基础模型</span><span>Prompt</span><span>Seed</span><span>采样器 / Steps</span><span>尺寸</span><span>CFG / Guidance</span><span>其他条件</span></div></div><div class="variable-area"><h3>逐项改变</h3><div class="variant-row"><div>Checkpoint A</div><div>Checkpoint B</div><div>Checkpoint C</div></div><div class="variant-row"><div>权重 0.6</div><div>权重 0.8</div><div>权重 1.0</div></div></div></div>
+<div class="takeaway">一次尽量只比较一个变量，才能知道差异从哪里来。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>19 / 20</span></div></section>
+
+<section aria-label="第 20 页：训练 LoRA，真正要控制的是什么？" class="slide feature-slide" data-index="20" data-notes=""><div class="section-pill">04 结果评价</div><div class="kicker">结束 · 核心结论</div><h2>训练 LoRA，真正要控制的是什么？</h2><div class="slide-body">
+<div class="final-steps"><span>明确目标</span><i>→</i><span>构建数据</span><i>→</i><span>制定标注策略</span><i>→</i><span>合理训练</span><i>→</i><span>标准化验证</span></div>
+<div class="final-statement">模型表现，是<span>数据、标注、参数和测试方法</span>共同作用的结果。</div>
+<div class="final-subtext">LoRA 训练不是寻找一个万能参数，而是建立可解释、可复现、可迭代的实验流程。</div>
+</div><div class="slide-footer"><span>LoRA TRAINING · INTRODUCTION</span><span>20 / 20</span></div></section></main><nav aria-label="页面缩略图导航" class="filmstrip" id="filmstrip"><div class="filmstrip-head"><span>SLIDE INDEX / FILMSTRIP</span><strong id="filmstripTally">01 / 20</strong><span>SCROLL TO EXPLORE · CLICK TO JUMP</span></div><div aria-label="可滚动的页面缩略图" class="filmstrip-scroller" id="filmstripScroller" role="group"></div></nav><script>
+(() => {
+  const slides=[...document.querySelectorAll('#deck > .slide')];
+  const filmstrip=document.getElementById('filmstrip');
+  const scroller=document.getElementById('filmstripScroller');
+  const tally=document.getElementById('filmstripTally');
+  const items=[];
+  let current=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+  let hideTimer=null;
+  let pointerInStrip=false;
+  function showStrip(){clearTimeout(hideTimer);filmstrip.classList.add('visible')}
+  function scheduleHide(delay=1000){clearTimeout(hideTimer);if(!pointerInStrip)hideTimer=setTimeout(()=>filmstrip.classList.remove('visible'),delay)}
+  function hideStrip(){clearTimeout(hideTimer);filmstrip.classList.remove('visible')}
+  // Each thumbnail is a scaled copy of its actual slide, not a generic placeholder.
+  for(let i=0;i<slides.length;i++){
+    const title=slides[i].querySelector('h2')?.textContent.trim() || `第 ${i+1} 页`;
+    const item=document.createElement('button');item.type='button';item.className='filmstrip-item';
+    item.setAttribute('aria-label',`跳转到第 ${i+1} 页：${title}`);item.title=`${String(i+1).padStart(2,'0')} · ${title}`;
+    const thumb=document.createElement('div');thumb.className='filmstrip-thumb';thumb.setAttribute('aria-hidden','true');
+    const preview=document.createElement('div');preview.className='filmstrip-preview';
+    const copy=slides[i].cloneNode(true);copy.classList.add('active');copy.removeAttribute('id');copy.removeAttribute('data-index');
+    copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    preview.append(copy);thumb.append(preview);
+    const caption=document.createElement('div');caption.className='filmstrip-caption';
+    const n=document.createElement('b');n.textContent=String(i+1).padStart(2,'0');
+    const name=document.createElement('span');name.textContent=title;caption.append(n,name);
+    item.append(thumb,caption);
+    item.addEventListener('click',e=>{e.stopPropagation();go(i);showStrip()});
+    scroller.append(item);items.push(item);
+  }
+  function go(n){
+    current=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current))});
+    items.forEach((item,i)=>{item.classList.toggle('selected',i===current);item.setAttribute('aria-current',i===current?'page':'false')});
+    history.replaceState(null,'','#'+(current+1));
+    document.title=`${String(current+1).padStart(2,'0')} / ${slides.length} — LoRA 训练入门`;
+    tally.textContent=`${String(current+1).padStart(2,'0')} / ${slides.length}`;
+    items[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+  }
+  filmstrip.addEventListener('click',e=>e.stopPropagation());
+  filmstrip.addEventListener('pointerenter',()=>{pointerInStrip=true;showStrip()});
+  filmstrip.addEventListener('pointerleave',()=>{pointerInStrip=false;scheduleHide(700)});
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    if(e.clientY>=innerHeight-38)showStrip();
+    else if(!pointerInStrip&&filmstrip.classList.contains('visible'))scheduleHide(420);
+  });
+  scroller.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaY)>0 || Math.abs(e.deltaX)>0){
+      e.preventDefault();
+      scroller.scrollLeft += Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+      showStrip();
+    }
+  },{passive:false});
+  document.addEventListener('click',e=>{if(filmstrip.contains(e.target))return;if(e.clientY>innerHeight-38){showStrip();return}go(current+1)});
+  document.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(current-1)}
+    else if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key) && !filmstrip.contains(document.activeElement)){e.preventDefault();go(current+1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1)}
+    else if(e.key.toLowerCase()==='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+    else if(e.key==='Escape')hideStrip();
+  });
+  let touchX=null,touchY=null;
+  document.addEventListener('touchstart',e=>{if(filmstrip.contains(e.target))return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(touchX===null || filmstrip.contains(e.target))return;
+    const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)){go(current+(dx<0?1:-1))}
+    else if(touchY>innerHeight-50 && dy < -25){showStrip()}
+    touchX=null;touchY=null;
+  },{passive:true});
+  window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n>=1&&n<=slides.length)go(n-1)});
+  go(current);
+})();
+</script></body></html>
