@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
+  <title>Lineage assets and captions become a training dataset and test outputs</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="640" height="410" rx="0" fill="#eeece5" stroke="none"/>
+    <rect x="32" y="46" width="145" height="103" rx="1" fill="#f8f7f1" stroke="#bfc3bd"/>
+    <g transform="translate(38 77) scale(0.26)">
+      <path d="M6 130H520M39 97 127 68 187 13 244 1 355 8 410 38 461 70M94 57 457 75" stroke="#7f8a8b" stroke-width="1" fill="none" opacity=".65"/>
+      <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#20272c" stroke-width="2.5" fill="none"/>
+      <path d="M156 47 196 22q21-10 49-9l92 5q21 3 42 17l35 27-109-6-74-6Z" stroke="#547485" stroke-width="1.5" fill="none"/>
+      <path d="M35 77 113 65 221 58l109 9 126 16 31 7M148 84l68-7 71 1 75 9 36 10M259 16l-5 38-17 59m-77-9 199 2" stroke="#547485" stroke-width="1.5" fill="none"/>
+      <path d="M27 91 67 77 105 75 85 87 47 97Z" stroke="#c93624" stroke-width="2" fill="none"/>
+      <path d="M459 82 488 87 499 94l-27-3Z" stroke="#c93624" stroke-width="1.5" fill="#c93624"/>
+      <circle cx="102" cy="119" r="31" fill="#eeece5" stroke="#20272c" stroke-width="2"/>
+      <circle cx="102" cy="119" r="22" fill="none" stroke="#547485" stroke-width="1.2"/>
+      <path d="M102 119l18.0 0.0" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 17.1" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 10.6" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 -10.6" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 -17.1" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <circle cx="102" cy="119" r="4" fill="#c93624" stroke="none" stroke-width="1"/>
+      <circle cx="420" cy="119" r="31" fill="#eeece5" stroke="#20272c" stroke-width="2"/>
+      <circle cx="420" cy="119" r="22" fill="none" stroke="#547485" stroke-width="1.2"/>
+      <path d="M420 119l18.0 0.0" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 17.1" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 10.6" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 -10.6" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 -17.1" stroke="#7f8a8b" stroke-width="1" fill="none"/>
+      <circle cx="420" cy="119" r="4" fill="#c93624" stroke="none" stroke-width="1"/>
+      <path d="M128 60 191 17 247 8M178 88 325 86 380 97M48 133h94m242 0h79" stroke="#c93624" stroke-width="1.6" fill="none"/>
+    </g>
+    <rect x="51" y="176" width="108" height="102" rx="2" fill="#fbfaf6" stroke="#bfc3bd"/>
+    <path d="M63 192h84m-84 12h84m-84 12h60" stroke="#7f8a8b" stroke-width="1.5" fill="none"/>
+    <path d="M177 98h35v69h20m-73 59h53v-59" stroke="#c93624" stroke-width="1.8" fill="none"/>
+    <rect x="236" y="111" width="155" height="115" rx="4" fill="#d3dedb" stroke="#bfc3bd"/>
+    <rect x="250" y="128" width="124" height="17" rx="0" fill="#9bb2b5" stroke="none"/>
+    <rect x="250" y="154" width="124" height="17" rx="0" fill="#f7f6f0" stroke="none"/>
+    <rect x="250" y="180" width="124" height="17" rx="0" fill="#f7f6f0" stroke="none"/>
+    <path d="M402 167H450m-9 -5 9 5-9 5" stroke="#c93624" stroke-width="2" fill="none"/>
+    <rect x="464" y="111" width="144" height="115" rx="3" fill="#20272c" stroke="#bfc3bd"/>
+    <path d="M480 176l18-21 12 12 16-26 22 17 42-24" stroke="#eeece5" stroke-width="2" fill="none"/>
+    <path d="M537 230v48H163m10-6-10 6 10 6" stroke="#c93624" stroke-width="1.8" fill="none"/>
+    <rect x="36" y="303" width="167" height="76" rx="1" fill="#2b353a" stroke="#bfc3bd"/>
+    <rect x="237" y="303" width="167" height="76" rx="1" fill="#2b353a" stroke="#bfc3bd"/>
+    <rect x="438" y="303" width="167" height="76" rx="1" fill="#2b353a" stroke="#bfc3bd"/>
+    <g transform="translate(41 322) scale(0.3)">
+      <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#d4dcda" stroke-width="2" fill="#75898d"/>
+      <path d="M156 47 196 22q21-10 49-9l92 5q21 3 42 17l35 27-109-6-74-6Z" stroke="#9eb0b4" stroke-width="1.5" fill="#242e34"/>
+      <path d="M36 76 110 65 229 57 425 73 484 87 411 89 265 80 154 81 79 97 36 101Z" stroke="none" stroke-width="0" fill="#dce4df"/>
+      <path d="M35 77 113 65 221 58l109 9 126 16 31 7M148 84l68-7 71 1 75 9 36 10M259 16l-5 38-17 59m-77-9 199 2" stroke="#26343b" stroke-width="1.5" fill="none"/>
+      <path d="M27 91 67 77 105 75 85 87 47 97Z" stroke="#ed7e5b" stroke-width="2" fill="#ed7e5b"/>
+      <path d="M459 82 488 87 499 94l-27-3Z" stroke="#ed7e5b" stroke-width="1.5" fill="#ed7e5b"/>
+      <circle cx="102" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="102" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M102 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="102" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+      <circle cx="420" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="420" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M420 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="420" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+    </g>
+    <g transform="translate(242 322) scale(0.3)">
+      <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#d4dcda" stroke-width="2" fill="#75898d"/>
+      <path d="M156 47 196 22q21-10 49-9l92 5q21 3 42 17l35 27-109-6-74-6Z" stroke="#9eb0b4" stroke-width="1.5" fill="#242e34"/>
+      <path d="M36 76 110 65 229 57 425 73 484 87 411 89 265 80 154 81 79 97 36 101Z" stroke="none" stroke-width="0" fill="#dce4df"/>
+      <path d="M35 77 113 65 221 58l109 9 126 16 31 7M148 84l68-7 71 1 75 9 36 10M259 16l-5 38-17 59m-77-9 199 2" stroke="#26343b" stroke-width="1.5" fill="none"/>
+      <path d="M27 91 67 77 105 75 85 87 47 97Z" stroke="#ed7e5b" stroke-width="2" fill="#ed7e5b"/>
+      <path d="M459 82 488 87 499 94l-27-3Z" stroke="#ed7e5b" stroke-width="1.5" fill="#ed7e5b"/>
+      <circle cx="102" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="102" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M102 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="102" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+      <circle cx="420" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="420" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M420 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="420" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+    </g>
+    <g transform="translate(443 322) scale(0.3)">
+      <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#d4dcda" stroke-width="2" fill="#75898d"/>
+      <path d="M156 47 196 22q21-10 49-9l92 5q21 3 42 17l35 27-109-6-74-6Z" stroke="#9eb0b4" stroke-width="1.5" fill="#242e34"/>
+      <path d="M36 76 110 65 229 57 425 73 484 87 411 89 265 80 154 81 79 97 36 101Z" stroke="none" stroke-width="0" fill="#dce4df"/>
+      <path d="M35 77 113 65 221 58l109 9 126 16 31 7M148 84l68-7 71 1 75 9 36 10M259 16l-5 38-17 59m-77-9 199 2" stroke="#26343b" stroke-width="1.5" fill="none"/>
+      <path d="M27 91 67 77 105 75 85 87 47 97Z" stroke="#ed7e5b" stroke-width="2" fill="#ed7e5b"/>
+      <path d="M459 82 488 87 499 94l-27-3Z" stroke="#ed7e5b" stroke-width="1.5" fill="#ed7e5b"/>
+      <circle cx="102" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="102" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M102 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M102 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="102" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+      <circle cx="420" cy="119" r="31" fill="#1b2328" stroke="#d4dcda" stroke-width="2"/>
+      <circle cx="420" cy="119" r="22" fill="none" stroke="#9eafad" stroke-width="1.2"/>
+      <path d="M420 119l18.0 0.0" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l-14.6 -10.6" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <path d="M420 119l5.6 -17.1" stroke="#a2adac" stroke-width="1" fill="none"/>
+      <circle cx="420" cy="119" r="4" fill="#ed7e5b" stroke="none" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
