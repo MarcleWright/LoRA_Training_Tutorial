@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
   <title>Low-rank matrices, batches and checkpoint intervals</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="0" y="0" width="640" height="410" rx="0" fill="#eeece5" stroke="none"/>
-    <rect x="36" y="45" width="568" height="103" rx="0" fill="#f8f7f1" stroke="#bfc3bd"/>
-    <rect x="75" y="68" width="160" height="57" rx="0" fill="#d5dfdc" stroke="none"/>
+    <rect x="0" y="0" width="640" height="410" rx="0" fill="#f5f5f7" stroke="none"/>
+    <rect x="36" y="45" width="568" height="103" rx="0" fill="#ffffff" stroke="#d6d9e0"/>
+    <rect x="75" y="68" width="160" height="57" rx="0" fill="#e1e7ee" stroke="none"/>
     <rect x="299" y="68" width="31" height="57" rx="0" fill="#9fb6ba" stroke="none"/>
-    <rect x="355" y="81" width="112" height="30" rx="0" fill="#db8d79" stroke="none"/>
+    <rect x="355" y="81" width="112" height="30" rx="0" fill="#82b3ff" stroke="none"/>
     <path d="M253 94h20m-20 6h20m65-11 10 14m0-14-10 14" stroke="#20272c" stroke-width="1.7" fill="none"/>
-    <rect x="36" y="174" width="568" height="82" rx="0" fill="#f8f7f1" stroke="#bfc3bd"/>
-    <rect x="67" y="194" width="43" height="40" rx="2" fill="#db8d79" stroke="#c93624"/>
-    <rect x="139" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="211" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="283" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="355" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="427" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="499" y="194" width="43" height="40" rx="2" fill="#c9d7d5" stroke="#bfc3bd"/>
-    <rect x="36" y="282" width="568" height="82" rx="0" fill="#f8f7f1" stroke="#bfc3bd"/>
-    <path d="M69 323h499" stroke="#547485" stroke-width="2" fill="none"/>
-    <circle cx="70" cy="323" r="5" fill="#547485" stroke="none" stroke-width="1"/>
-    <circle cx="194" cy="323" r="5" fill="#547485" stroke="none" stroke-width="1"/>
-    <circle cx="318" cy="323" r="5" fill="#547485" stroke="none" stroke-width="1"/>
-    <circle cx="442" cy="323" r="5" fill="#547485" stroke="none" stroke-width="1"/>
-    <circle cx="566" cy="323" r="9" fill="#c93624" stroke="none" stroke-width="1"/>
+    <rect x="36" y="174" width="568" height="82" rx="0" fill="#ffffff" stroke="#d6d9e0"/>
+    <rect x="67" y="194" width="43" height="40" rx="2" fill="#82b3ff" stroke="#0071e3"/>
+    <rect x="139" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="211" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="283" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="355" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="427" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="499" y="194" width="43" height="40" rx="2" fill="#dce3ed" stroke="#d6d9e0"/>
+    <rect x="36" y="282" width="568" height="82" rx="0" fill="#ffffff" stroke="#d6d9e0"/>
+    <path d="M69 323h499" stroke="#707d90" stroke-width="2" fill="none"/>
+    <circle cx="70" cy="323" r="5" fill="#707d90" stroke="none" stroke-width="1"/>
+    <circle cx="194" cy="323" r="5" fill="#707d90" stroke="none" stroke-width="1"/>
+    <circle cx="318" cy="323" r="5" fill="#707d90" stroke="none" stroke-width="1"/>
+    <circle cx="442" cy="323" r="5" fill="#707d90" stroke="none" stroke-width="1"/>
+    <circle cx="566" cy="323" r="9" fill="#0071e3" stroke="none" stroke-width="1"/>
   </g>
 </svg>
