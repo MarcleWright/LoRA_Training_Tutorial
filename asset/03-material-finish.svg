@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210">
+  <title>Diffuse reflection versus gloss on the same panel</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="matte" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#879cac"/><stop offset="1" stop-color="#4f6273"/>
+      </linearGradient>
+      <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#223346"/><stop offset=".28" stop-color="#527389"/>
+        <stop offset=".37" stop-color="#effaff"/><stop offset=".43" stop-color="#628fa8"/>
+        <stop offset=".78" stop-color="#334858"/><stop offset="1" stop-color="#182633"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="210" fill="#242831"/>
+    <path d="M44 131q79-79 230-71l-27 83q-110-5-181 31Z" fill="url(#matte)" stroke="#aebcca" stroke-width="2"/>
+    <path d="M366 131q79-79 230-71l-27 83q-110-5-181 31Z" fill="url(#gloss)" stroke="#aebcca" stroke-width="2"/>
+    <path d="M320 42v126" stroke="#505865"/>
+  </g>
+</svg>

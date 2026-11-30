@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 187">
+  <title>LoRA adapters attached to two selected model layers</title>
+  <rect width="640" height="187" fill="#fff"/>
+  <g fill="#edf1f6" stroke="#c5ccd8">
+    <rect x="44" y="77" width="103" height="58" rx="9"/>
+    <rect x="194" y="77" width="103" height="58" rx="9"/>
+    <rect x="344" y="77" width="103" height="58" rx="9"/>
+    <rect x="494" y="77" width="103" height="58" rx="9"/>
+  </g>
+  <g fill="none" stroke="#778393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M147 105h46m-7-5 7 5-7 5m111-5h46m-7-5 7 5-7 5m111-5h46m-7-5 7 5-7 5"/>
+    <path d="M67 99h57m-57 12h57m93-12h57m-57 12h57m93-12h57m-57 12h57m93-12h57m-57 12h57"/>
+  </g>
+  <g fill="#dcecff" stroke="#0071e3" stroke-width="2">
+    <rect x="218" y="27" width="55" height="25" rx="6"/>
+    <rect x="518" y="27" width="55" height="25" rx="6"/>
+    <path d="M245 52v25m300-25v25"/>
+    <circle cx="245" cy="77" r="4"/>
+    <circle cx="545" cy="77" r="4"/>
+  </g>
+</svg>

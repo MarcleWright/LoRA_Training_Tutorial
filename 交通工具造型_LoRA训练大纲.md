@@ -60,27 +60,44 @@ AI Toolkit 用于建立训练任务、配置模型和数据、运行训练、定
 
 ## 7. 图片处理与图像对制作
 
-### 图片标准化
+### 图片获取与归档
+
+- **gallery-dl 批量下载。** 复制 Behance 作品页或 Pinterest 图板链接，执行 `gallery-dl "页面链接"`。先用一条链接确认下载范围和图片质量。部分站点或页面类型需要登录，支持范围见工具文档。[gallery-dl 支持站点](https://github.com/mikf/gallery-dl/blob/master/docs/supportedsites.md)
+- **Chrome 扩展按需保存。** 浏览作品页时选中需要的图片并下载。也可以用 Eagle 的 Chrome 扩展选图，直接存入 Eagle 并指定文件夹或标签。[Eagle 浏览器扩展](https://en.eagle.cool/extensions)
+- **Eagle 归档。** 将已下载的文件导入素材库，按车型或项目建文件夹，按视角、表现形式、材质加标签。保留作品原页面链接，便于筛选训练素材时回查来源。
+
+### 筛图与尺寸标准化
 
 - 按设计目标筛图。整车样本覆盖需要的视角、比例和体量，零部件样本保留足够的局部细节和周边关系。剔除明显重复、主体裁切不合理或视觉方向相互冲突的样本。
 - 保留原图和来源信息。使用有权训练的素材，优先选无叠字的原版。对自有或获准处理的素材，可清理与训练目标无关的签名、水印和版式元素。
+- 先裁去多余边框，整车图保留轮胎和完整轮廓，局部样本保留判断部件位置所需的上下文。等比缩放，例如 2400 × 1350 导出为 1024 × 576。低清原图优先换源。
 - 明确团队里的「1K」指什么。若指素材导出长边约 1024 像素，就写在素材规范里。训练器的 `resolution: 1024` 及宽高比分桶是另一项设置。保留原始宽高比和整车轮廓，避免强行拉成方图。底模及训练器支持的处理方式以实际配置为准。[AI Toolkit 数据集说明](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 
 ### I2I 图像对
 
-- **先定义输入与输出。** 手绘转金图时，`control1` 是手绘，`target` 是对应金图。若训练任务确实需要第二张参考图，可以把灯组局部设为 `control2`，并在整个样本组中保持两个角色的语义和顺序一致。
+- **1C / 1T。** `control1` 是整车手绘，`target` 是对应金图。
+- **2C / 1T。** `control1` 是整车手绘，`control2` 是灯组参考，`target` 是一张同时满足姿态与灯组要求的金图。整个任务统一两张 Control 的角色和顺序。
 - **只有目标图时，可以合成 control。** 例如从已有金图反求一张同视角手绘。把它记录为合成输入，逐对检查轮廓、车轮与车身的相对位置、视角和关键特征线。只保留造型能够对应的图对。测试集应包含真实手绘，便于判断模型能否适应设计师的实际笔触。
 - **把命名规则落实到文件。** 按 Lineage 的人工映射导出举例，目标目录放 `0001.png` 和 `0001.txt`，第一个控制目录放 `0001.png`。如果用了第二个控制目录，也按样本主名匹配。团队使用一个 target、常用一至两张 control。支持的数量、尺寸、对应和目录参数由底模与训练器共同决定。[AI Toolkit 单图和多图 control 说明](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 
-## 8. Caption 打标
+## 8. Caption 的作用与制作流程
 
-**区分打标 instruction 和训练 caption。** Instruction 是交给视觉语言模型（VL）的工作说明，定义要观察的内容、输出格式和不确定时的处理。Caption 是交给训练器的文本条件。线上 VL API 和用 Docker 部署的本地 VL 都可以用来批量起草，先用小样本抽查模型是否能稳定区分正侧视、前后四分之三视角、车色、背景和部件。
+### Caption 的作用
+
+Caption 是随样本提供给训练器的文本条件，用来描述希望与图像关联的内容或编辑任务。
 
 - **T2I 的经验是把希望单独控制的变量写清楚。** 例如目标是学习一套手绘表现，caption 可写 `[trigger], a blue concept coupe, front three-quarter view, on a neutral gray background`。其中 `[trigger]` 由支持该约定的训练器替换为项目触发词。颜色和背景本身也要在数据里有变化。Caption 提供了区分条件的信号，实际模型仍可能把总是共同出现的特征一起学进去。[AI Toolkit Trigger Word 说明](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 - **成对编辑任务按对比关系写。** 如果底模使用编辑指令，可以写「保持整车比例和前四分之三视角，将铅笔手绘转换为带中性背景的金图」。如果打标服务只看 target，它能描述目标画面，却无法可靠判断相对 control 的变化。需要关系式 caption 时，让服务看两侧图或传入任务模板，再人工复核。
 - **输出格式随目标模型走。** 可用现场版本的秋叶一键打标做示例，对比逗号分隔标签与面向造型任务的自然语言 caption。用同一张图比较哪份输出更适合所选底模，并把这种选择记录为该训练任务的规则。
 
-## 9. 训练设置中的常见参数
+### 怎么制作 Caption
+
+1. **定规则。** 打标 Instruction 交给视觉语言模型，规定观察项、输出格式和不确定时的处理方式。
+2. **先做样例，再批量起草。** 选不同车型、视角和表现形式手写几份样例。通过线上 VL API 或用 Docker 部署的本地 VL 批量起草。需要描述编辑变化时，给模型对应的 Control 和 Target。
+3. **复核。** 对照图像检查视角、车色、背景和部件。成对任务核对要保持的车身比例、姿态和要改动的内容。
+4. **导出。** 将文本保存为与目标图同名的 `.txt` 文件，例如 `0001.png` 配 `0001.txt`。
+
+## 9. 常用训练参数解读
 
 | 参数 | 实际含义 | 怎么用 |
 | --- | --- | --- |
@@ -90,6 +107,8 @@ AI Toolkit 用于建立训练任务、配置模型和数据、运行训练、定
 | **Epoch / Repeats** | Epoch 表示遍历一轮训练数据。Repeats 让样本在轮内以更高频次出现。 | 当不同目录的样本数量差距很大时，Repeats 会改变它们的相对采样频次。重复样本没有增加新的视角或内容。 |
 | **Steps** | 按训练器定义计数的训练步数。AI Toolkit 任务直接配置 `train.steps`。 | 单卡、无梯度累积且批次整除时，轮数式任务可按 `样本数 × Repeats × Epochs ÷ Batch Size` 估算。使用梯度累积或多卡时，核对实现中的数据批次、优化器更新与日志计数。 |
 | **学习率 / 保存与出样间隔** | 学习率决定更新的步幅。保存和出样间隔决定可以比较哪些阶段。 | 首次跑任务就安排几个中间检查点，保留同一组测试条件。后续每轮尽量只改一类关键变量。 |
+
+**AI Toolkit 的 FLUX 24 GB 官方示例。** FLUX.1-dev（T2I）设 2,000 步，FLUX.1 Kontext（I2I）设 3,000 步。两份配置均为 Rank / Alpha 16 / 16、Batch Size 1、梯度累积 1、学习率 `1e-4`，每 250 步保存并出样。几个中间检查点可以用同一组图、提示词和 Seed 对照。更换底模或数据集时，先按该模型的预设调整，再根据样图选步数。[FLUX.1-dev 示例](https://github.com/ostris/ai-toolkit/blob/main/config/examples/train_lora_flux_24gb.yaml) · [FLUX.1 Kontext 示例](https://github.com/ostris/ai-toolkit/blob/main/config/examples/train_lora_flux_kontext_24gb.yaml)
 
 AI Toolkit 上游当前既有 `train.steps`，也有数据集级 `num_repeats`。前者决定任务运行的步数，后者调节数据被看到的频次。在课件里可直接展示演示版本的配置。历史项目里用过的 0.5 或 1.0 可以举例，注明来自哪个配置。[LoRA 论文](https://arxiv.org/abs/2106.09685) · [AI Toolkit 默认配置](https://github.com/ostris/ai-toolkit/blob/main/ui/src/app/jobs/new/jobConfig.ts) · [AI Toolkit Repeats 说明](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 

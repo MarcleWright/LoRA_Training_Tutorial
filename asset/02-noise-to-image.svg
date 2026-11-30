@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
-  <title>Noise, intermediate state, image and low-rank weight update</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 45 640 187">
+  <title>From noise to an image</title>
   <g stroke-linecap="round" stroke-linejoin="round">
     <rect x="0" y="0" width="640" height="410" rx="0" fill="#f5f5f7" stroke="none"/>
     <rect x="31" y="65" width="174" height="147" rx="1" fill="#ffffff" stroke="#d6d9e0"/>
@@ -176,11 +176,5 @@
     <path d="M210 136H226m-9 -5 9 5-9 5" stroke="#0071e3" stroke-width="2" fill="none"/>
     <path d="M412 136H428m-9 -5 9 5-9 5" stroke="#0071e3" stroke-width="2" fill="none"/>
     <path d="M39 246H601" stroke="#d6d9e0" stroke-width="1" fill="none"/>
-    <rect x="57" y="278" width="238" height="62" rx="0" fill="#cdd7d5" stroke="none"/>
-    <rect x="325" y="278" width="99" height="62" rx="0" fill="#b1d3ff" stroke="none"/>
-    <path d="M79 309h192m74 0h57M305 309h11m-5-5v10" stroke="#20272c" stroke-width="2" fill="none"/>
-    <path d="M440 309H473m-9 -5 9 5-9 5" stroke="#0071e3" stroke-width="2" fill="none"/>
-    <rect x="489" y="278" width="94" height="62" rx="0" fill="#cdd7d5" stroke="none"/>
-    <rect x="559" y="278" width="24" height="62" rx="0" fill="#b1d3ff" stroke="none"/>
   </g>
 </svg>

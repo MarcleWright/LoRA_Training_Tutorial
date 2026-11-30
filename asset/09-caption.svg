@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 48 640 300">
   <title>Image features highlighted and written into a caption</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="0" y="0" width="640" height="410" rx="0" fill="#f5f5f7" stroke="none"/>
+    <rect x="0" y="0" width="640" height="410" rx="0" fill="#ffffff" stroke="none"/>
     <rect x="35" y="87" width="326" height="203" rx="1" fill="#242831" stroke="#d6d9e0"/>
     <g transform="translate(47 148) scale(0.58)">
       <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#d4dcda" stroke-width="2" fill="#75898d"/>

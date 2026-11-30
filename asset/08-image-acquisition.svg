@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410">
+  <title>Batch downloads and browser selections brought into an Eagle library</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="m2 1 5 4-5 4" fill="none" stroke="#4275bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="638" height="408" rx="30" fill="#f1f5fa" stroke="#dce6f3"/>
+  <g fill="#fff" stroke="#d5e1f0">
+    <rect x="36" y="67" width="200" height="115" rx="17"/>
+    <rect x="36" y="228" width="200" height="115" rx="17"/>
+    <rect x="360" y="67" width="244" height="276" rx="19"/>
+  </g>
+  <g fill="none" stroke="#4275bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 124h19q18 0 18 18v45q0 18 18 18h38" marker-end="url(#arrow)"/>
+    <path d="M250 286h19q18 0 18-18v-45q0-18 18-18"/>
+  </g>
+  <g fill="#eaf2ff">
+    <rect x="54" y="102" width="46" height="46" rx="11"/>
+    <rect x="54" y="263" width="46" height="46" rx="11"/>
+  </g>
+  <g fill="none" stroke="#245fae" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77 113v16m-6-6 6 6 6-6m-17 8v5h22v-5"/>
+    <rect x="66" y="275" width="22" height="21" rx="3"/>
+    <path d="M66 281h22m-15 8 3 3 6-6"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#172a42">
+    <text x="112" y="132">gallery-dl</text>
+    <text x="112" y="293">Chrome</text>
+    <text x="384" y="110">Eagle</text>
+  </g>
+  <path d="M383 126h198" stroke="#dce6f3"/>
+  <g fill="#e5effa">
+    <rect x="383" y="143" width="94" height="64" rx="8"/>
+    <rect x="487" y="143" width="94" height="64" rx="8"/>
+    <rect x="383" y="217" width="94" height="64" rx="8"/>
+    <rect x="487" y="217" width="94" height="64" rx="8"/>
+  </g>
+  <g stroke="#3969a4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M394 181q2-8 15-9l11-9q7-4 22-2l10 8 11 4 4 8-5 3h-64Z" fill="#91b7e3"/>
+    <circle cx="409" cy="184" r="6" fill="#f9fbff"/><circle cx="450" cy="184" r="6" fill="#f9fbff"/>
+    <path d="m498 184 3-9 11-4 10-8h18l13 8 13 4 3 9Z" fill="#b7cde7"/>
+    <circle cx="512" cy="184" r="6" fill="#f9fbff"/><circle cx="554" cy="184" r="6" fill="#f9fbff"/>
+    <path d="m394 258 5-11 11-4 9-8h22l13 7 9 5 5 11Z" fill="#b7cde7"/>
+    <circle cx="409" cy="258" r="6" fill="#f9fbff"/><circle cx="452" cy="258" r="6" fill="#f9fbff"/>
+    <path d="m498 256 3-7 15-4 11-7 15-2 13 7 10 3 4 10-4 3h-63Z" fill="#91b7e3"/>
+    <circle cx="513" cy="258" r="6" fill="#f9fbff"/><circle cx="554" cy="258" r="6" fill="#f9fbff"/>
+  </g>
+  <g fill="#d8e7fc">
+    <rect x="383" y="299" width="53" height="15" rx="7.5"/>
+    <rect x="444" y="299" width="38" height="15" rx="7.5"/>
+    <rect x="490" y="299" width="56" height="15" rx="7.5"/>
+  </g>
+</svg>
