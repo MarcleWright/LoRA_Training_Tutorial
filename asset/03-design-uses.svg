@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="151 22 335 108">
   <title>Vehicle sketch</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="28" y="22" width="584" height="108" rx="1" fill="#ffffff" stroke="#d6d9e0"/>
+    <rect x="28" y="22" width="584" height="108" rx="1" fill="#ffffff"/>
     <g transform="translate(172 36) scale(0.55)">
       <path d="M6 130H520M39 97 127 68 187 13 244 1 355 8 410 38 461 70M94 57 457 75" stroke="#9197a3" stroke-width="1" fill="none" opacity=".65"/>
       <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#20272c" stroke-width="2.5" fill="none"/>

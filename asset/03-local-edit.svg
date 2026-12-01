@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="45 278 550 108">
   <title>Headlamp alternatives</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="28" y="278" width="584" height="108" rx="1" fill="#ffffff" stroke="#d6d9e0"/>
+    <rect x="28" y="278" width="584" height="108" rx="1" fill="#ffffff"/>
     <path d="M62 337Q165 288 279 308L245 341 103 351ZM345 338Q453 288 576 307l-34 30-155 21Z" stroke="#707d90" stroke-width="2" fill="#d6dedb"/>
     <path d="M100 337l108-16 34 2-29 10-114 12Zm288 3 52-12 20 7 26-12 57-8-22 15-61 16-26-9-50 10Z" stroke="#0071e3" stroke-width="2" fill="#0071e3"/>
     <path d="M290 332H328m-9 -5 9 5-9 5" stroke="#0071e3" stroke-width="2" fill="none"/>

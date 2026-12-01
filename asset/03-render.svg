@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="151 151 335 108">
   <title>Vehicle finish and lighting</title>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="28" y="151" width="584" height="108" rx="1" fill="#242831" stroke="#d6d9e0"/>
+    <rect x="28" y="151" width="584" height="108" rx="1" fill="#242831"/>
     <g transform="translate(172 164) scale(0.55)">
       <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#d4dcda" stroke-width="2" fill="#75898d"/>
       <path d="M156 47 196 22q21-10 49-9l92 5q21 3 42 17l35 27-109-6-74-6Z" stroke="#9eb0b4" stroke-width="1.5" fill="#242e34"/>

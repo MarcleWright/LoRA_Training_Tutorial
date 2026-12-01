@@ -1,21 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 187">
-  <title>LoRA adapters attached to two selected model layers</title>
-  <rect width="640" height="187" fill="#fff"/>
-  <g fill="#edf1f6" stroke="#c5ccd8">
-    <rect x="44" y="77" width="103" height="58" rx="9"/>
-    <rect x="194" y="77" width="103" height="58" rx="9"/>
-    <rect x="344" y="77" width="103" height="58" rx="9"/>
-    <rect x="494" y="77" width="103" height="58" rx="9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="246" viewBox="0 0 550 246">
+  <title>LoRA adapters on selected model blocks and the output of an adapted linear layer</title>
+  <desc>Blocks 2 and 4 have LoRA. In an adapted linear layer, the same input takes a frozen weight path and a trainable low-rank path through A and B. Their outputs are added after scaling the LoRA path.</desc>
+  <defs>
+    <g id="block">
+      <path d="M0-16l16 8L0 0l-16-8Z"/>
+      <path d="m-16 0 16 8 16-8m-32 8 16 8 16-8"/>
+    </g>
+    <path id="arrow" d="m-4-4 4 4-4 4"/>
+  </defs>
+  <g fill="none" stroke="currentColor" color="#626268" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#block" x="78" y="27"/>
+    <use href="#block" x="208" y="27" color="#005FBE"/>
+    <use href="#block" x="338" y="27"/>
+    <use href="#block" x="468" y="27" color="#005FBE"/>
+    <path d="M105 27h75m55 0h75m55 0h75"/>
+    <use href="#arrow" x="180" y="27"/><use href="#arrow" x="310" y="27"/><use href="#arrow" x="440" y="27"/>
+    <path d="M44 126h202m44 0h131m30 0h55"/>
+    <use href="#arrow" x="506" y="126"/>
+    <rect x="246" y="107" width="44" height="38" rx="7"/>
+    <circle cx="436" cy="126" r="15"/>
+    <path d="M431 126h10m-5-5v10"/>
   </g>
-  <g fill="none" stroke="#778393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M147 105h46m-7-5 7 5-7 5m111-5h46m-7-5 7 5-7 5m111-5h46m-7-5 7 5-7 5"/>
-    <path d="M67 99h57m-57 12h57m93-12h57m-57 12h57m93-12h57m-57 12h57m93-12h57m-57 12h57"/>
+  <g fill="none" stroke="currentColor" color="#005FBE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M208 69v17" stroke-dasharray="2 5"/>
+    <path d="M82 126v58a12 12 0 0 0 12 12h86m42 0h82m42 0h78a12 12 0 0 0 12-12v-43"/>
+    <use href="#arrow" x="176" y="196"/><use href="#arrow" x="300" y="196"/>
+    <rect x="180" y="177" width="42" height="38" rx="7"/>
+    <rect x="304" y="177" width="42" height="38" rx="7"/>
+    <circle cx="82" cy="126" r="3" fill="#005FBE" stroke="none"/>
   </g>
-  <g fill="#dcecff" stroke="#0071e3" stroke-width="2">
-    <rect x="218" y="27" width="55" height="25" rx="6"/>
-    <rect x="518" y="27" width="55" height="25" rx="6"/>
-    <path d="M245 52v25m300-25v25"/>
-    <circle cx="245" cy="77" r="4"/>
-    <circle cx="545" cy="77" r="4"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#1D1D1F" text-anchor="middle">
+    <text x="78" y="62">Block 1</text>
+    <text x="208" y="62" fill="#005FBE">Block 2 + LoRA</text>
+    <text x="338" y="62">Block 3</text>
+    <text x="468" y="62" fill="#005FBE">Block 4 + LoRA</text>
+    <text x="268" y="131">W</text>
+    <text x="29" y="130">x</text>
+    <text x="522" y="130">y</text>
+    <text x="201" y="201" fill="#005FBE">A</text>
+    <text x="325" y="201" fill="#005FBE">B</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#626268">
+    <text x="221" y="90">Linear layer in Block 2</text>
+    <text x="268" y="162" text-anchor="middle">Frozen</text>
+    <text x="385" y="186" fill="#005FBE" text-anchor="middle">× s</text>
+    <text x="263" y="236" fill="#005FBE" text-anchor="middle">Trainable low-rank branch</text>
   </g>
 </svg>

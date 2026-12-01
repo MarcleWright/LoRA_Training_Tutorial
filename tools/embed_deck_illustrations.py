@@ -6,8 +6,8 @@ from pathlib import Path
 import re
 
 
-ILLUSTRATION = re.compile(r'(<img\b[^>]*\bdata-illustration="([\w-]+\.(svg|png))"[^>]*\bsrc=")[^"]*(")')
-MIME_TYPES = {'svg': 'image/svg+xml', 'png': 'image/png'}
+ILLUSTRATION = re.compile(r'(<img\b[^>]*\bdata-illustration="([\w-]+\.(svg|png|jpg))"[^>]*\bsrc=")[^"]*(")')
+MIME_TYPES = {'svg': 'image/svg+xml', 'png': 'image/png', 'jpg': 'image/jpeg'}
 
 
 def main():

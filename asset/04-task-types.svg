@@ -2,8 +2,12 @@
   <title>One text condition to one target image</title>
   <g stroke-linecap="round" stroke-linejoin="round">
     <rect width="640" height="210" fill="#f5f5f7"/>
-    <rect x="59" y="52" width="124" height="106" rx="5" fill="#fff" stroke="#d6d9e0"/>
-    <path d="M78 81h85m-85 19h85m-85 19h60" stroke="#9197a3" stroke-width="2" fill="none"/>
+    <g color="#185da4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(77 61) scale(1.83333)">
+        <path d="M15 7h13l9 9v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z"/>
+        <path d="M28 7v8a1 1 0 0 0 1 1h8M17 23h13m-13 6h13m-13 6h8"/>
+      </g>
+    </g>
     <path d="M205 105h73m-9-6 9 6-9 6" stroke="#0071e3" stroke-width="2" fill="none"/>
     <rect x="302" y="40" width="281" height="130" rx="5" fill="#fff" stroke="#d6d9e0"/>
     <g transform="translate(321 68) scale(0.46)">

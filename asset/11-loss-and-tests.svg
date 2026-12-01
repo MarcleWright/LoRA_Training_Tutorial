@@ -2,7 +2,7 @@
   <title>Raw and smoothed loss curves above three model checkpoints</title>
   <g stroke-linecap="round" stroke-linejoin="round">
     <rect x="0" y="0" width="640" height="410" rx="0" fill="#f5f5f7" stroke="none"/>
-    <rect x="26" y="24" width="588" height="237" rx="1" fill="#ffffff" stroke="#d6d9e0"/>
+    <rect x="26" y="24" width="588" height="237" rx="1" fill="#ffffff"/>
     <path d="M56 55v176h528M56 97h528M56 141h528M56 185h528" stroke="#d6d9e0" stroke-width="1" fill="none"/>
     <path d="M57,90.0 64.5,80.3 72,115.1 79.5,107.6 87,106.4 94.5,111.2 102,139.6 109.5,111.6 117,127.4 124.5,145.7 132,132.3 139.5,134.5 147,148.2 154.5,157.2 162,131.3 169.5,163.2 177,159.4 184.5,150.7 192,157.3 199.5,172.4 207,162.3 214.5,154.0 222,184.6 229.5,164.4 237,167.0 244.5,175.0 252,184.2 259.5,164.6 267,177.5 274.5,191.4 282,168.4 289.5,181.7 297,186.8 304.5,186.9 312,170.5 319.5,196.4 327,188.0 334.5,176.1 342,193.1 349.5,192.4 357,185.5 364.5,181.7 372,205.8 379.5,181.7 387,187.8 394.5,199.0 402,193.4 409.5,185.1 417,195.1 424.5,204.5 432,179.4 439.5,200.1 447,199.1 454.5,192.6 462,188.4 469.5,205.6 477,196.2 484.5,184.6 492,208.1 499.5,195.4 507,192.8 514.5,194.9 522,209.2 529.5,187.4 537,195.9 544.5,208.6 552,191.7 559.5,195.4 567,201.8 574.5,205.4 582,184.4" stroke="#707d90" stroke-width="1.6" fill="none"/>
     <path d="M57 90C146 164 235 184 343 195s169 7 237 6" stroke="#0071e3" stroke-width="3" fill="none"/>
@@ -12,9 +12,9 @@
     <circle cx="310" cy="232" r="4" fill="#0071e3" stroke="none" stroke-width="1"/>
     <path d="M512 232v33" stroke="#9197a3" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
     <circle cx="512" cy="232" r="4" fill="#707d90" stroke="none" stroke-width="1"/>
-    <rect x="30" y="278" width="174" height="96" rx="1" fill="#ffffff" stroke="#d6d9e0"/>
-    <rect x="233" y="278" width="174" height="96" rx="1" fill="#242831" stroke="#d6d9e0"/>
-    <rect x="436" y="278" width="174" height="96" rx="1" fill="#242831" stroke="#d6d9e0"/>
+    <rect x="30" y="278" width="174" height="96" rx="1" fill="#ffffff"/>
+    <rect x="233" y="278" width="174" height="96" rx="1" fill="#242831"/>
+    <rect x="436" y="278" width="174" height="96" rx="1" fill="#242831"/>
     <g transform="translate(36 304) scale(0.31)">
       <path d="M6 130H520M39 97 127 68 187 13 244 1 355 8 410 38 461 70M94 57 457 75" stroke="#9197a3" stroke-width="1" fill="none" opacity=".65"/>
       <path d="M18 94 35 70 111 58 147 42 187 16Q214 5 247 6L345 10Q375 15 404 39l33 26 54 15 16 16-8 22-38 3a42 42 0 0 0-83 0l-235 4a41 41 0 0 0-81-1l-37-7Z" stroke="#20272c" stroke-width="2.5" fill="none"/>
