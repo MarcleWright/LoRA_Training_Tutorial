@@ -35,6 +35,13 @@
 
 演示用同一主题接起来即可。T2I 给出几张不同轮廓的概念草图，I2I 选定其中一张做手绘转金图，或者演示整车画面中的灯组替换。底模能在推理时接受图像，也可能加载普通 T2I LoRA 来辅助表现风格。需要学习特定的输入输出关系时，才进入这里讲的成对数据准备。[AI Toolkit 图像条件配置](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 
+### 两种训练的条件关系
+
+| T2I LoRA | I2I LoRA |
+| --- | --- |
+| ![Caption 和噪声作为输入，目标图用于监督训练](asset/09-caption-t2i.svg) | ![源图、编辑指令和噪声作为输入，目标图用于监督训练](asset/09-caption-i2i.svg) |
+| 学习什么样的文本对应什么样的图像。 | 学习如何根据源图执行指定的编辑。 |
+
 ## 4. LoRA 训练到底在训练什么
 
 1. 取一条样本，读取目标图与 caption。成对任务还会读取对应的 control。
@@ -90,16 +97,11 @@ AI Toolkit 用于建立训练任务、配置模型和数据、运行训练、定
 
 ## 8. Caption 的作用与制作流程
 
-### 两种训练的条件关系
-
-| T2I LoRA | I2I LoRA |
-| --- | --- |
-| ![Caption 和噪声作为输入，目标图用于监督训练](asset/09-caption-t2i.svg) | ![源图、编辑指令和噪声作为输入，目标图用于监督训练](asset/09-caption-i2i.svg) |
-| 学习什么样的文本对应什么样的图像。 | 学习如何根据源图执行指定的编辑。 |
-
 ### Caption 的作用
 
-Caption 是随样本提供给训练器的文本条件，用来描述希望与图像关联的内容或编辑任务。
+Caption 经过文本编码器变成文本嵌入张量，为生成模型提供条件。以典型训练目标为例，潜空间扩散模型可在文本条件下预测噪声，Flow Matching 回归速度场。训练损失衡量模型预测与对应目标的误差，LoRA 根据该误差的梯度更新。[潜空间扩散的条件机制](https://arxiv.org/html/2112.10752#S3.SS3) · [Flow Matching](https://arxiv.org/abs/2210.02747)
+
+CLIP 的图文匹配采用另一种计算。图像和文本各自编码并投影到共享空间，再比较归一化后的向量点积，也就是夹角的余弦。这个分数可用于估计 Caption 与图像的语义匹配，例如筛查疑似错配样本。它与扩散 LoRA 的噪声或速度场预测误差是两套计算。[CLIP 原始实现](https://github.com/openai/CLIP/blob/main/clip/model.py)
 
 - **T2I 的经验是把希望单独控制的变量写清楚。** 例如目标是学习一套手绘表现，caption 可写 `[trigger], a blue concept coupe, front three-quarter view, on a neutral gray background`。其中 `[trigger]` 由支持该约定的训练器替换为项目触发词。颜色和背景本身也要在数据里有变化。Caption 提供了区分条件的信号，实际模型仍可能把总是共同出现的特征一起学进去。[AI Toolkit Trigger Word 说明](https://github.com/ostris/ai-toolkit/blob/main/ui/src/docs.tsx)
 - **成对编辑任务按对比关系写。** 如果底模使用编辑指令，可以写「保持整车比例和前四分之三视角，将铅笔手绘转换为带中性背景的金图」。如果打标服务只看 target，它能描述目标画面，却无法可靠判断相对 control 的变化。需要关系式 caption 时，让服务看两侧图或传入任务模板，再人工复核。

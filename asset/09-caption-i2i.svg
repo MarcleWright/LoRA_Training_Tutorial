@@ -42,7 +42,7 @@
     <use href="#image" x="216" y="181" color="#005fbe"/>
   </g>
   <g fill="#1d1d1f" font-family="Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle">
-    <text x="104" y="65">Source Image</text>
+    <text x="104" y="65">Source Image(s)</text>
     <text x="240" y="65">Instruction</text>
     <text x="376" y="65">Noise</text>
     <text x="184" y="160">Model</text>
