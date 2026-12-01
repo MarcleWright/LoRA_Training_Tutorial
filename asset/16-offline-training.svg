@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1192 404">
+  <title>Offline LoRA training system</title>
+  <defs>
+    <path id="chevron" d="m2 2 5 5-5 5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arrow" viewBox="0 0 10 14" refX="7" refY="7" markerWidth="10" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <use href="#chevron" stroke="#B1B1BB"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 14" refX="7" refY="7" markerWidth="10" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <use href="#chevron" stroke="#72B5FF"/>
+    </marker>
+  </defs>
+    <rect x="67" y="149" width="68" height="68" rx="14" fill="#1A1D26"/>
+    <rect x="346" y="3" width="68" height="68" rx="14" fill="#1A1D26"/>
+    <rect x="346" y="149" width="68" height="68" rx="14" fill="#162637"/>
+    <rect x="346" y="303" width="68" height="68" rx="14" fill="#1A1D26"/>
+    <rect x="696" y="303" width="68" height="68" rx="14" fill="#1A1D26"/>
+    <rect x="696" y="149" width="68" height="68" rx="14" fill="#1A1D26"/>
+    <rect x="1031" y="149" width="68" height="68" rx="14" fill="#1A1D26"/>
+  <g fill="none" stroke="#B1B1BB" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M151 183H330"/>
+    <path d="M780 183h235"/>
+    <g marker-start="url(#arrow)">
+      <path d="M380 103v34"/>
+      <path d="M380 251v36"/>
+      <path d="M430 183h250"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#72B5FF" stroke-width="2.6" stroke-linecap="round" marker-end="url(#accent-arrow)">
+    <path d="M430 37h615a20 20 0 0 1 20 20v76" marker-start="url(#accent-arrow)"/>
+    <path d="M430 337h250" marker-start="url(#accent-arrow)"/>
+    <path d="M1065 251v9a20 20 0 0 1-20 20H750a20 20 0 0 1-20-20v-9"/>
+  </g>
+  <g fill="none" stroke="#72B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(69.8 151.8) scale(1.3)">
+      <circle cx="24" cy="15" r="7"/>
+      <path d="M9 39v-4a10 10 0 0 1 10-10h10a10 10 0 0 1 10 10v4Z"/>
+    </g>
+    <g transform="translate(348.8 5.8) scale(1.3)">
+      <rect x="8" y="8" width="32" height="32" rx="6"/>
+      <circle cx="30" cy="18" r="3"/>
+      <path d="m9 33 9-9a3 3 0 0 1 4 0l5 5 2-2a3 3 0 0 1 4 0l6 6"/>
+    </g>
+    <g transform="translate(348.8 151.8) scale(1.3)">
+      <rect x="7" y="7" width="34" height="34" rx="6"/>
+      <rect x="14" y="14" width="8" height="8" rx="1.5"/><rect x="26" y="14" width="8" height="8" rx="1.5"/>
+      <rect x="14" y="26" width="8" height="8" rx="1.5"/><rect x="26" y="26" width="8" height="8" rx="1.5"/>
+    </g>
+    <g transform="translate(348.8 305.8) scale(1.3)">
+      <path d="M15 7h13l9 9v20a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5Z"/>
+      <path d="M28 7v8a1 1 0 0 0 1 1h8M17 23h13m-13 6h13m-13 6h8"/>
+    </g>
+    <g transform="translate(698.8 305.8) scale(1.3)">
+      <rect x="7" y="9" width="34" height="30" rx="6"/>
+      <path d="M7 18h34m-27-4h1m4 0h1"/>
+      <path d="m19 24-4 4 4 4m6 0h8"/>
+    </g>
+    <g transform="translate(698.8 151.8) scale(1.3)">
+      <rect x="7" y="8" width="34" height="32" rx="6"/>
+      <path d="M7 17h34m-26-4h1m4 0h1m-1 11-4 4 4 4m8-8 4 4-4 4"/>
+    </g>
+    <g transform="translate(1033.8 151.8) scale(1.3)">
+      <rect x="7" y="8" width="34" height="32" rx="6"/>
+      <path d="M7 17h34m-26-4h1m4 0h1"/>
+      <rect x="12" y="21" width="8" height="7" rx="1.5"/>
+      <rect x="28" y="29" width="8" height="7" rx="1.5"/>
+      <path d="M20 24.5h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/>
+    </g>
+  </g>
+  <g fill="#F5F5F7" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="101" y="238">Designer</text>
+    <text x="380" y="92">Image Studio</text>
+    <text x="380" y="238">Asset Manager</text>
+    <text x="380" y="392">Caption Studio</text>
+    <text x="730" y="392">Docker + VL</text>
+    <text x="730" y="238">AI Toolkit</text>
+    <text x="1065" y="238">ComfyUI</text>
+  </g>
+  <g fill="#B1B1BB" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">
+    <text x="240.5" y="170">Manual operation</text>
+    <text x="555" y="170">Dataset / status</text>
+    <text x="897.5" y="170">Checkpoints</text>
+    <text x="737" y="24" fill="#72B5FF">Batch image processing</text>
+    <text x="555" y="324" fill="#72B5FF">Local image captioning</text>
+    <text x="897.5" y="267" fill="#72B5FF">Test feedback</text>
+  </g>
+</svg>

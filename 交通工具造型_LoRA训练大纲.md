@@ -99,6 +99,8 @@ AI Toolkit 用于建立训练任务、配置模型和数据、运行训练、定
 
 ### Caption 的作用
 
+Caption 是给每个训练样本配的一段文字，用来告诉模型图里画了什么，或这张图要怎么改。
+
 Caption 经过文本编码器变成文本嵌入张量，为生成模型提供条件。以典型训练目标为例，潜空间扩散模型可在文本条件下预测噪声，Flow Matching 回归速度场。训练损失衡量模型预测与对应目标的误差，LoRA 根据该误差的梯度更新。[潜空间扩散的条件机制](https://arxiv.org/html/2112.10752#S3.SS3) · [Flow Matching](https://arxiv.org/abs/2210.02747)
 
 CLIP 的图文匹配采用另一种计算。图像和文本各自编码并投影到共享空间，再比较归一化后的向量点积，也就是夹角的余弦。这个分数可用于估计 Caption 与图像的语义匹配，例如筛查疑似错配样本。它与扩散 LoRA 的噪声或速度场预测误差是两套计算。[CLIP 原始实现](https://github.com/openai/CLIP/blob/main/clip/model.py)
@@ -131,15 +133,17 @@ CLIP 的图文匹配采用另一种计算。图像和文本各自编码并投影
 
 这里讨论的是接收输入图像和编辑指令的模型。普通 img2img 推理、ControlNet 或其他 Control 训练不一定采用同一种文本约定，应以底模与训练器为准。
 
-T2I 的文本主要描述目标画面。指令式 I2I 同时接收 Control 和文本，训练图像对示范如何得到 Target。写出“草图转金图”是在说明任务，具体如何处理材质、线条和光照，仍需要模型从配对样本中学习。两者都用文本提供条件，输入条件和任务职责不同，因此没有“写了就不能学习”的冲突。
+T2I 的文本主要描述目标画面。指令式 I2I 同时接收 Control 和文本，训练图像对示范如何得到 Target。写出“草图转效果图”是在说明任务，具体如何处理材质、线条和光照，仍需要模型从配对样本中学习。两者都用文本提供条件，输入条件和任务职责不同，因此没有“写了就不能学习”的冲突。
 
-| 草图转金图的指令示例 | 提供的条件与需要检验的结果 |
+![Control · 清晰线稿](asset/09-control-a.jpg) → ![Target · 效果图](asset/09-pair-target.jpg)
+
+| 草图转效果图的指令示例 | 提供的条件与需要检验的结果 |
 | --- | --- |
 | `Render this sketch.` | 简短任务条件，具体表现由数据示范；需测试任务是否明确、结果是否稳定。 |
 | `Render this sketch as a photorealistic car.` | 增加写实结果要求，但具体表现仍来自底模与训练数据。 |
 | `Render this sketch as a photorealistic car with silver paint. Preserve the proportions and viewpoint.` | 写明可控车色及保留项；图像对必须确实符合指令，并包含车色变化，才能检验控制能力。 |
 
-可以为专用任务尝试固定指令，也可以约定风格名称，如 `Render this sketch in WSY style.`。固定文本提供的变化信号有限，不能据此推断模型能理解任意改写、自由切换属性或完整保留底模的编辑能力。用未见输入、指令改写及要求保留的内容做对照测试。
+可以为专用任务尝试固定指令，也可以约定风格名称，如 `Render this sketch in XXX style.`。固定文本提供的变化信号有限，不能据此推断模型能理解任意改写、自由切换属性或完整保留底模的编辑能力。用未见输入、指令改写及要求保留的内容做对照测试。
 
 ### Caption 策略的共同原则
 
@@ -206,3 +210,15 @@ Lineage 是本机的 AssetManager。以下是团队工作流，应用能力按�
 Lineage 实现依据。[内置插件注册](../../Lineage/electron/plugins/registry.ts) · [图像处理插件](../../Lineage/electron/plugins/builtin/imgstudio.ts) · [Captioner 任务](../../Lineage/electron/plugins/builtin/setupTask.ts) · [外部导入与回写](../../Lineage/electron/externalIntegrationApi.ts) · [手工映射](../../Lineage/src/components/tasks/ManualMappingWindow.tsx) · [任务导出](../../Lineage/electron/services/index.ts)
 
 复盘时从同一条训练样本回溯，看看它最初来自哪张图、做过哪些处理、使用哪条 Caption、进入哪个导出分组，以及它最终对应哪份配置和哪组测试图。能重现这条链路，就能判断下一轮该改哪一环。
+
+## 12. 断网环境下的 LoRA 训练
+
+![设计师在隔离环境中操作素材库、ComfyUI 批处理、Docker 本地打标和 LoRA 训练](asset/16-offline-training.svg)
+
+**离线部署方案。** 设计师在 Asset Manager 中管理素材和数据集。Image Studio 调用本地 ComfyUI 工作流批量处理图片，派生图回存素材库。Caption Studio 把图片交给 Docker 容器内运行的视觉语言模型（VL），将生成的 Caption 写回素材。AI Toolkit 从本地路径读取数据集和底模，保存检查点，ComfyUI 在隔离环境内进行测试。
+
+**与联网环境的差异。** 联网时可由 Agent 调度、调用在线视觉模型并按需下载依赖。断网版由设计师操作，图片处理、打标、训练和测试都在隔离环境内完成。提前按内部流程备齐工具、依赖、模型权重和容器镜像，选用能完全离线运行的 ComfyUI 工作流。涉密素材、派生图、Caption、训练权重和测试图留在隔离环境内。[Hugging Face 离线加载说明](https://huggingface.co/docs/transformers/main/installation#offline-mode)
+
+**Docker。** 将推理服务和软件依赖打包成容器镜像。把镜像和对应的模型权重提前准备到断网机器，启动容器后由 Caption Studio 通过本地接口调用。[Docker 容器说明](https://docs.docker.com/learn/content/what-is-a-container/)
+
+**VL（视觉语言模型）。** 输入图片和文字指令，输出符合标注要求的 Caption。可试 Qwen3.5-9B，关闭思考模式直接输出标注，也可选 Qwen3-VL-8B-Instruct。批量打标前先用代表性车型和视角检查描述是否准确、输出格式是否稳定。[Qwen3.5-9B 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [Qwen3-VL-8B-Instruct 模型卡](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
